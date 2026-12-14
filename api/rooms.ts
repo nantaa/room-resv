@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import type { Room, RoomCategory } from '../../src/types/domain';
+import type { Room, RoomCategory } from '../src/types/domain';
 import {
   getDefaultRoomsState,
   getUsers,
@@ -112,5 +112,7 @@ export async function handleRoomsRequest(req: Request): Promise<Response> {
   return jsonResponse({ error: 'Method tidak didukung.' }, 405);
 }
 
-export default handleRoomsRequest;
+export const GET = handleRoomsRequest;
+export const POST = handleRoomsRequest;
+export const PATCH = handleRoomsRequest;
 

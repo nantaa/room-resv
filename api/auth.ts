@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import type { User } from '../../src/types/domain';
+import type { User } from '../src/types/domain';
 import {
   ConflictError,
   getUsers,
@@ -119,5 +119,7 @@ export async function handleAuthRequest(req: Request): Promise<Response> {
   return jsonResponse({ error: 'Method tidak didukung.' }, 405);
 }
 
-export default handleAuthRequest;
+export const GET = handleAuthRequest;
+export const POST = handleAuthRequest;
+export const DELETE = handleAuthRequest;
 

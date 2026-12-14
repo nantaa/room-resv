@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { resetMemoryStoreForTests } from '../../netlify/functions/_store';
-import { handleAuthRequest } from '../../netlify/functions/auth';
-import { handleReservationsRequest } from '../../netlify/functions/reservations';
-import { handleSlotRequests } from '../../netlify/functions/requests';
-import { handleRoomsRequest } from '../../netlify/functions/rooms';
+import { resetMemoryStoreForTests } from '../../api/_store';
+import { handleAuthRequest } from '../../api/auth';
+import { handleReservationsRequest } from '../../api/reservations';
+import { handleSlotRequests } from '../../api/requests';
+import { handleRoomsRequest } from '../../api/rooms';
 
 function makeRequest(url: string, method = 'GET', body?: unknown): Request {
   return new Request(url, {

@@ -7,7 +7,7 @@ import {
   isAdminOrSuperadmin,
   isOutsideWorkingHours,
   toWibIso,
-} from '../../src/lib/reservationRules';
+} from '../src/lib/reservationRules';
 import type {
   ActivityType,
   AttendeeTag,
@@ -15,7 +15,7 @@ import type {
   Reservation,
   ReservationHistory,
   SlotRequest,
-} from '../../src/types/domain';
+} from '../src/types/domain';
 import {
   ConflictError,
   getDefaultRoomsState,
@@ -142,21 +142,12 @@ export async function handleSlotRequests(req: Request): Promise<Response> {
             : `${formatWibTime(reservation.start_time)}–${formatWibTime(
                 reservation.end_time
               )} WIB`,
-          proposed_booking: proposed
-            ? {
-                ...proposed,
-                edit_pin_hash: proposed.edit_pin_hash ? '[SET]' : null,
-              }
-            : undefined,
+          proposed_booking: proposed,
           response: 'PENDING',
           created_at: nowIso,
           read_at: null,
           responded_at: null,
         };
-        // Store actual pin hash internally in a separate field? Keep hash in proposed_booking on server
-        if (proposed && reqItem.proposed_booking) {
-          reqItem.proposed_booking.edit_pin_hash = proposed.edit_pin_hash;
-        }
         return { next: [reqItem, ...list], result: reqItem };
       }
     );
@@ -375,4 +366,7 @@ export async function handleSlotRequests(req: Request): Promise<Response> {
   return jsonResponse({ error: 'Method tidak didukung.' }, 405);
 }
 
-export default handleSlotRequests;
+export const GET = handleSlotRequests;
+export const POST = handleSlotRequests;
+export const PATCH = handleSlotRequests;
+

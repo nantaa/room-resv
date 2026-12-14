@@ -5,13 +5,13 @@ import {
   isAdminOrSuperadmin,
   isOutsideWorkingHours,
   toWibIso,
-} from '../../src/lib/reservationRules';
+} from '../src/lib/reservationRules';
 import type {
   ActivityType,
   AttendeeTag,
   Reservation,
   ReservationHistory,
-} from '../../src/types/domain';
+} from '../src/types/domain';
 import {
   ConflictError,
   getHistory,
@@ -303,7 +303,6 @@ export async function handleReservationsRequest(req: Request): Promise<Response>
           };
         }
 
-        // EDIT
         const nextTag = body.attendee_tag ?? current.attendee_tag;
         if (!canAssignAttendeeTag(actor.role, nextTag)) {
           throw new ConflictError(
@@ -387,5 +386,7 @@ export async function handleReservationsRequest(req: Request): Promise<Response>
   return jsonResponse({ error: 'Method tidak didukung.' }, 405);
 }
 
-export default handleReservationsRequest;
+export const GET = handleReservationsRequest;
+export const POST = handleReservationsRequest;
+export const PATCH = handleReservationsRequest;
 
