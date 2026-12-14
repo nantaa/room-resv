@@ -192,7 +192,7 @@ export function ResourceTimeline({
               <div className="px-3 py-2 text-xs font-bold text-slate-600 border-r border-slate-200">
                 Ruangan
               </div>
-              <div className="grid grid-cols-14">
+              <div className="grid grid-cols-[repeat(14,minmax(0,1fr))]">
                 {HOURS.map((h) => {
                   const isOutside = h < 8 || h >= 17;
                   return (
@@ -233,7 +233,7 @@ export function ResourceTimeline({
                     </div>
                   </div>
 
-                  <div className="relative grid grid-cols-14">
+                  <div className="relative grid grid-cols-[repeat(14,minmax(0,1fr))]">
                     {HOURS.map((h) => {
                       const hhmm = `${String(h).padStart(2, '0')}:00`;
                       const isOutside = h < 8 || h >= 17;

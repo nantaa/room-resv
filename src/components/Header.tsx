@@ -43,9 +43,6 @@ export function Header({
                 <h1 className="text-sm sm:text-base font-bold text-slate-900 truncate">
                   Delta Indonesia Group
                 </h1>
-                <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
-                  Opsi A
-                </span>
               </div>
               <p className="text-[11px] text-slate-500 truncate">
                 Sistem Reservasi Ruangan &amp; Ruang Kelas • WIB
