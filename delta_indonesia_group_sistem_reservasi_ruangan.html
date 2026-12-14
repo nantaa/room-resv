@@ -1,0 +1,3525 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delta Indonesia Group — Sistem Reservasi Ruangan</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3',
+              900: '#1e1b4b',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom scrollbar for timelines and panels */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Subtle architectural grid for Floor-Plan Schematic (Option B) */
+    .floorplan-grid {
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    /* Diagonal stripes for Outside Working Hours slots */
+    .outside-hours-bg {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.06),
+        rgba(245, 158, 11, 0.06) 6px,
+        rgba(245, 158, 11, 0.13) 6px,
+        rgba(245, 158, 11, 0.13) 12px
+      );
+    }
+
+    /* Smooth drawer & modal animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.18s ease-out forwards; }
+    .animate-slide-right { animation: slideInRight 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-pop-in { animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- =====================================================================
+       TOP NAVIGATION HEADER
+       ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-6">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand Identity -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-700 text-white flex items-center justify-center shadow-sm shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Delta Indonesia Group</h1>
+              <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">v1.1 Prototype</span>
+            </div>
+            <p class="text-[11px] text-slate-500 truncate">Sistem Reservasi Ruangan &amp; Training • WIB</p>
+          </div>
+        </div>
+
+        <!-- Primary View Switcher (Desktop) -->
+        <nav class="hidden lg:flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/80" aria-label="Navigasi Utama">
+          <button onclick="switchMainView('timeline')" id="nav-timeline" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"/></svg>
+            Opsi A: Linimasa
+          </button>
+          <button onclick="switchMainView('floorplan')" id="nav-floorplan" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+            Opsi B: Denah Lantai
+          </button>
+          <button onclick="switchMainView('log')" id="nav-log" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            Log Reservasi
+          </button>
+          <button onclick="switchMainView('admin')" id="nav-admin" class="nav-btn hidden px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Kelola Admin
+          </button>
+        </nav>
+
+        <!-- Right Controls: New Booking, Message Log, User Switcher -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="openBookingModal()" class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span class="hidden sm:inline">Pesan Ruangan</span>
+          </button>
+
+          <!-- Message Log Toggle -->
+          <button onclick="toggleMessageLog()" id="btn-msg-log" class="relative inline-flex items-center gap-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold px-3 py-2 rounded-xl transition" title="Log Pesan & Permintaan Slot">
+            <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+            <span class="hidden xl:inline">Log Pesan</span>
+            <span id="msg-unread-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shadow">0</span>
+          </button>
+
+          <!-- Guide Button -->
+          <button onclick="openGuideModal()" class="hidden sm:inline-flex items-center justify-center w-9 h-9 bg-white hover:bg-slate-100 text-slate-500 hover:text-indigo-600 border border-slate-200 rounded-xl transition" title="Panduan Prototype & Spesifikasi">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </button>
+
+          <!-- Active User & Switch User -->
+          <div class="flex items-center gap-2 pl-2 border-l border-slate-200">
+            <div id="header-user-info" class="hidden md:flex flex-col items-end leading-tight">
+              <span id="header-user-name" class="text-xs font-bold text-slate-800 max-w-[130px] truncate">-</span>
+              <span id="header-user-role" class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">-</span>
+            </div>
+            <button onclick="openLoginModal(true)" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-2.5 py-2 rounded-xl transition" title="Ganti Pengguna">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+              <span class="hidden sm:inline">Ganti Pengguna</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile / Tablet Navigation Bar -->
+      <div class="flex lg:hidden items-center gap-1 pb-2.5 overflow-x-auto">
+        <button onclick="switchMainView('timeline')" id="mnav-timeline" class="mnav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition">Opsi A: Linimasa</button>
+        <button onclick="switchMainView('floorplan')" id="mnav-floorplan" class="mnav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition">Opsi B: Denah Lantai</button>
+        <button onclick="switchMainView('log')" id="mnav-log" class="mnav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition">Log Reservasi</button>
+        <button onclick="switchMainView('admin')" id="mnav-admin" class="mnav-btn hidden shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition">Kelola Admin</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN WORKSPACE SHELL (MAIN CONTENT + RIGHT MESSAGE LOG RAIL)
+       ===================================================================== -->
+  <div class="flex-1 flex max-w-[1600px] w-full mx-auto relative">
+    <!-- Left / Main Area -->
+    <main class="flex-1 min-w-0 p-3 sm:p-6 space-y-6">
+
+      <!-- =================================================================
+           VIEW 1: OPTION A — BUILDING/FLOOR HEADER + RESOURCE TIMELINE
+           ================================================================= -->
+      <section id="view-timeline" class="space-y-5">
+        <!-- Quick Filter Bar + Working Hours Info -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-sm">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-slate-500 mr-1">Filter Ruangan:</span>
+            <button onclick="setRoomCategoryFilter('ALL')" id="filter-ALL" class="cat-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition">Semua (6)</button>
+            <button onclick="setRoomCategoryFilter('MEETING')" id="filter-MEETING" class="cat-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition">Meeting Room (3)</button>
+            <button onclick="setRoomCategoryFilter('CLASSROOM')" id="filter-CLASSROOM" class="cat-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition">Classroom (3)</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span> Meeting</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Training</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 border border-amber-500"></span> Di Luar Jam Kerja</span>
+            <span class="hidden md:inline text-slate-400">|</span>
+            <span class="font-medium text-slate-500">Jam Kerja: Sen–Jum, 08:00–17:00 WIB</span>
+          </div>
+        </div>
+
+        <!-- Building / Floor Room Status Cards -->
+        <div id="building-cards-container" class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Resource Timeline Container -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <!-- Timeline Toolbar -->
+          <div class="p-4 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3 bg-slate-50/70">
+            <div class="flex items-center gap-2 flex-wrap">
+              <div class="inline-flex rounded-xl bg-white border border-slate-200 p-0.5 shadow-xs">
+                <button onclick="shiftTimelineDate(-1)" class="p-1.5 hover:bg-slate-100 rounded-lg text-slate-600 transition" title="Sebelumnya">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <button onclick="resetTimelineToday()" class="px-3 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-50 rounded-lg transition">Hari Ini</button>
+                <button onclick="shiftTimelineDate(1)" class="p-1.5 hover:bg-slate-100 rounded-lg text-slate-600 transition" title="Berikutnya">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+              <input type="date" id="timeline-date-picker" onchange="onTimelineDateInput(this.value)" class="text-xs font-semibold bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <span id="timeline-date-label" class="text-sm font-bold text-slate-800 ml-1"></span>
+            </div>
+
+            <!-- Day / Week Mode Switcher -->
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] text-slate-500 hidden sm:inline">Klik slot kosong untuk pesan, klik blok terisi untuk detail/minta slot</span>
+              <div class="inline-flex bg-slate-200/70 p-0.5 rounded-xl">
+                <button onclick="setTimelineMode('day')" id="mode-day" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Mode Hari</button>
+                <button onclick="setTimelineMode('week')" id="mode-week" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Mode Minggu</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeline Grid Area -->
+          <div id="timeline-grid-wrapper" class="overflow-x-auto">
+            <!-- Dynamically rendered Day or Week timeline -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 2: OPTION B — FLOOR-PLAN SCHEMATIC + SLIDE-OVER DRAWER
+           ================================================================= -->
+      <section id="view-floorplan" class="hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Denah Lantai Interaktif</h2>
+            <p class="text-xs text-slate-500">Klik ruangan mana saja pada denah untuk melihat jadwal harian/mingguan dan melakukan pemesanan langsung.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs font-medium">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Tersedia
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+              <span class="w-2 h-2 rounded-full bg-rose-500"></span> Sedang Digunakan
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span> Akan Datang
+            </span>
+          </div>
+        </div>
+
+        <div id="floorplan-canvas" class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 3: RESERVATION LOG & CHANGE HISTORY
+           ================================================================= -->
+      <section id="view-log" class="hidden space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <!-- Header & Sub-tabs -->
+          <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Log Reservasi &amp; Riwayat Perubahan</h2>
+              <p class="text-xs text-slate-500">Rekap lengkap seluruh pemesanan ruangan. Status "Selesai" dihitung otomatis berdasarkan waktu berakhir.</p>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+                <button onclick="setLogSubTab('reservations')" id="log-tab-reservations" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Data Reservasi</button>
+                <button onclick="setLogSubTab('history')" id="log-tab-history" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Riwayat Perubahan</button>
+              </div>
+              <button onclick="exportLogCSV()" class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold px-3 py-2 rounded-xl transition">
+                <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                Ekspor CSV
+              </button>
+              <button onclick="exportLogExcel()" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-xs transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                Ekspor Excel
+              </button>
+            </div>
+          </div>
+
+          <!-- Log Filters (visible on Data Reservasi tab) -->
+          <div id="log-filter-bar" class="p-4 bg-slate-50/80 border-b border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Dari Tanggal</label>
+              <input type="date" id="log-filter-from" oninput="renderReservationLog()" class="w-full text-xs bg-white border border-slate-200 rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Sampai Tanggal</label>
+              <input type="date" id="log-filter-to" oninput="renderReservationLog()" class="w-full text-xs bg-white border border-slate-200 rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Gedung</label>
+              <select id="log-filter-building" onchange="renderReservationLog()" class="w-full text-xs bg-white border border-slate-200 rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="">Semua Gedung</option>
+                <option value="b-a45">Gedung A-45</option>
+                <option value="b-h20">Gedung H-20 / H-21</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Ruangan</label>
+              <select id="log-filter-room" onchange="renderReservationLog()" class="w-full text-xs bg-white border border-slate-200 rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="">Semua Ruangan</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Role Pemesan</label>
+              <select id="log-filter-role" onchange="renderReservationLog()" class="w-full text-xs bg-white border border-slate-200 rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="">Semua Role</option>
+                <option value="PIC">PIC</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Finance">Finance</option>
+                <option value="Multimedia">Multimedia</option>
+                <option value="Management">Management</option>
+                <option value="Admin">Admin</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Cari Nama Pemesan</label>
+              <div class="flex gap-1.5">
+                <input type="text" id="log-filter-name" oninput="renderReservationLog()" placeholder="Ketik nama..." class="w-full text-xs bg-white border border-slate-200 rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <button onclick="resetLogFilters()" class="px-2.5 py-2 text-xs font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-100 rounded-xl shrink-0" title="Reset Filter">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Log Table Content -->
+          <div id="log-table-container" class="overflow-x-auto">
+            <!-- Dynamically rendered table -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 4: ADMIN MANAGEMENT PANEL (Admin Role Only)
+           ================================================================= -->
+      <section id="view-admin" class="hidden space-y-5">
+        <div class="bg-gradient-to-r from-indigo-700 to-slate-900 text-white p-5 rounded-2xl shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/15 uppercase tracking-wider mb-1.5">Hak Akses Admin</span>
+            <h2 class="text-lg font-bold">Panel Manajemen Ruangan &amp; Pengguna</h2>
+            <p class="text-xs text-indigo-100 mt-0.5">Admin dapat menugaskan tag Management/Guest, mengubah atau membatalkan reservasi siapa pun, serta mengelola daftar ruangan dan pengguna.</p>
+          </div>
+          <button onclick="confirmResetDemoData()" class="shrink-0 bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition">
+            Reset Data Prototype
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Room Management Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Master Data Ruangan</h3>
+                <p class="text-xs text-slate-500">Aktifkan/nonaktifkan ruangan atau sesuaikan kapasitas.</p>
+              </div>
+            </div>
+            <div id="admin-rooms-list" class="space-y-2.5"></div>
+          </div>
+
+          <!-- User Management Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Daftar Pengguna Terdaftar</h3>
+                <p class="text-xs text-slate-500">Nama bersifat peka huruf besar/kecil (case-sensitive).</p>
+              </div>
+              <span id="admin-user-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">0 Pengguna</span>
+            </div>
+            <div id="admin-users-list" class="space-y-2 max-h-[420px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         RIGHT-SIDE MESSAGE LOG PANEL (Section 7.2)
+         =================================================================== -->
+    <aside id="message-log-panel" class="hidden fixed lg:sticky top-16 right-0 z-30 lg:z-10 w-full sm:w-96 lg:w-80 xl:w-96 h-[calc(100vh-4rem)] bg-white border-l border-slate-200 shadow-xl lg:shadow-none flex flex-col shrink-0">
+      <div class="p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/80">
+        <div>
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+            Log Pesan &amp; Permintaan
+          </h3>
+          <p class="text-[11px] text-slate-500">Semua permintaan slot &amp; jawaban terbaru</p>
+        </div>
+        <button onclick="toggleMessageLog(false)" class="p-1.5 rounded-lg hover:bg-slate-200 text-slate-500 transition" title="Tutup Panel">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <!-- Filter Tabs for Message Log -->
+      <div class="px-4 py-2 border-b border-slate-100 flex items-center gap-1.5 bg-white">
+        <button onclick="setMsgFilter('mine')" id="msg-filter-mine" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition">Terkait Saya</button>
+        <button onclick="setMsgFilter('all')" id="msg-filter-all" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition">Semua Aktivitas</button>
+      </div>
+      <div id="message-log-list" class="flex-1 overflow-y-auto p-3 space-y-2.5 bg-slate-50/50">
+        <!-- Populated dynamically -->
+      </div>
+    </aside>
+  </div>
+
+  <!-- =====================================================================
+       SLIDE-OVER ROOM DRAWER (Option B — Floor-Plan Room Detail & Quick Book)
+       ===================================================================== -->
+  <div id="room-drawer-backdrop" class="hidden fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-[2px] animate-fade-in" onclick="closeRoomDrawer()">
+    <div id="room-drawer-content" class="absolute top-0 right-0 h-full w-full sm:w-[480px] bg-white shadow-2xl flex flex-col animate-slide-right" onclick="event.stopPropagation()">
+      <!-- Populated dynamically by openRoomDrawer(roomId) -->
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 1: NAME-ONLY LOGIN / SWITCH USER (Section 6.1)
+       ===================================================================== -->
+  <div id="login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden animate-pop-in border border-slate-200">
+      <div class="p-6 bg-gradient-to-br from-indigo-600 to-blue-700 text-white">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-semibold uppercase tracking-wider bg-white/15 px-2.5 py-0.5 rounded-full">Delta Indonesia Group</span>
+          <button id="login-close-btn" onclick="closeLoginModal()" class="hidden text-white/80 hover:text-white p-1 rounded-lg">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <h2 class="text-xl font-bold mt-3">Masuk Tanpa Kata Sandi</h2>
+        <p class="text-xs text-indigo-100 mt-1">Cukup ketik nama lengkap Anda. Pencocokan nama bersifat <strong>peka huruf besar/kecil</strong> (contoh: "Budi" dan "budi" dianggap berbeda).</p>
+      </div>
+
+      <form id="login-form" onsubmit="handleLoginSubmit(event)" class="p-6 space-y-4">
+        <div class="relative">
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap <span class="text-rose-500">*</span></label>
+          <input
+            type="text"
+            id="login-name-input"
+            autocomplete="off"
+            required
+            placeholder="Ketik nama Anda, mis. Budi Santoso"
+            oninput="onLoginNameInput(this.value)"
+            class="w-full text-sm bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
+          />
+          <!-- Autocomplete Suggestions Dropdown -->
+          <div id="login-suggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-xl shadow-lg z-20 max-h-44 overflow-y-auto divide-y divide-slate-100"></div>
+        </div>
+
+        <!-- Match Status Feedback -->
+        <div id="login-match-status" class="hidden text-xs rounded-xl p-3"></div>
+
+        <!-- Role Picker (Only shown for new names) -->
+        <div id="login-role-wrapper" class="hidden space-y-1.5">
+          <label class="block text-xs font-bold text-slate-700">Pilih Role Pengguna Baru <span class="text-rose-500">*</span></label>
+          <select id="login-role-select" class="w-full text-sm bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+            <option value="PIC">PIC</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Finance">Finance</option>
+            <option value="Multimedia">Multimedia</option>
+            <option value="Management">Management</option>
+            <option value="Admin">Admin</option>
+          </select>
+          <p class="text-[11px] text-slate-500">Pengguna baru akan disimpan satu kali di browser ini.</p>
+        </div>
+
+        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm py-2.5 rounded-xl shadow-sm transition">
+          Masuk ke Sistem
+        </button>
+
+        <!-- Quick Demo User Switcher for easy prototype testing -->
+        <div class="pt-3 border-t border-slate-100">
+          <p class="text-[11px] font-semibold text-slate-500 mb-2">Akses Cepat Akun Demo (untuk uji alur permintaan slot &amp; Admin):</p>
+          <div id="quick-demo-users" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: CREATE / EDIT BOOKING MODAL (Section 6.2 & 6.3)
+       ===================================================================== -->
+  <div id="booking-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-fade-in">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full max-h-[92vh] flex flex-col overflow-hidden animate-pop-in border border-slate-200">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/80">
+        <div>
+          <h3 id="booking-modal-title" class="text-base font-bold text-slate-900">Pesan Ruangan</h3>
+          <p class="text-[11px] text-slate-500">Pemesan: <span id="bm-booker-display" class="font-semibold text-slate-700"></span></p>
+        </div>
+        <button onclick="closeBookingModal()" class="p-1.5 rounded-xl hover:bg-slate-200 text-slate-500 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="p-5 overflow-y-auto space-y-4">
+        <input type="hidden" id="bm-edit-id" value="" />
+
+        <!-- Room Selector -->
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Ruangan <span class="text-rose-500">*</span></label>
+          <select id="bm-room" required onchange="evaluateBookingFormLive()" class="w-full text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"></select>
+        </div>
+
+        <!-- Date + Multi-day Toggle -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Mulai <span class="text-rose-500">*</span></label>
+            <input type="date" id="bm-date" required onchange="evaluateBookingFormLive()" class="w-full text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+          </div>
+          <div id="bm-multiday-wrapper">
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-xs font-bold text-slate-700">Multi-hari?</label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-[11px] font-semibold text-indigo-700">
+                <input type="checkbox" id="bm-multiday-toggle" onchange="toggleMultidayInput()" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                Aktifkan
+              </label>
+            </div>
+            <input type="date" id="bm-end-date" disabled onchange="evaluateBookingFormLive()" class="w-full text-sm bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:cursor-not-allowed" />
+          </div>
+        </div>
+        <p id="bm-multiday-note" class="hidden text-[11px] text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-xl px-3 py-2">
+          Reservasi multi-hari akan otomatis dipecah menjadi 1 reservasi per hari dengan jam yang sama dan berbagi satu <code>group_id</code>.
+        </p>
+
+        <!-- Start & End Time (Same day rule) -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Jam Mulai (WIB) <span class="text-rose-500">*</span></label>
+            <input type="time" id="bm-start" required onchange="evaluateBookingFormLive()" class="w-full text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Jam Selesai (WIB) <span class="text-rose-500">*</span></label>
+            <input type="time" id="bm-end" required onchange="evaluateBookingFormLive()" class="w-full text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+          </div>
+        </div>
+
+        <!-- Live Alerts: Outside Hours / Overlap Warning -->
+        <div id="bm-outside-hours-alert" class="hidden flex items-start gap-2.5 bg-amber-50 border border-amber-300 text-amber-800 rounded-xl p-3 text-xs">
+          <svg class="w-4 h-4 shrink-0 mt-0.5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          <div>
+            <span class="font-bold">Di Luar Jam Kerja</span> — Jam kerja standar adalah Senin–Jumat, 08:00–17:00 WIB. Reservasi tetap diperbolehkan dan akan ditandai otomatis.
+          </div>
+        </div>
+        <div id="bm-overlap-alert" class="hidden flex items-start gap-2.5 bg-rose-50 border border-rose-300 text-rose-800 rounded-xl p-3 text-xs">
+          <svg class="w-4 h-4 shrink-0 mt-0.5 text-rose-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <div id="bm-overlap-text">Jadwal bentrok dengan reservasi aktif lainnya.</div>
+        </div>
+
+        <!-- Activity Type & Attendee Tag -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Aktivitas <span class="text-rose-500">*</span></label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="bm-activity" value="MEETING" checked class="peer sr-only" />
+                <div class="text-center py-2 px-3 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 peer-checked:bg-indigo-50 peer-checked:border-indigo-500 peer-checked:text-indigo-700 transition">
+                  Meeting
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="bm-activity" value="TRAINING" class="peer sr-only" />
+                <div class="text-center py-2 px-3 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 peer-checked:bg-emerald-50 peer-checked:border-emerald-500 peer-checked:text-emerald-700 transition">
+                  Training
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tag Peserta (Untuk Siapa) <span class="text-rose-500">*</span></label>
+            <select id="bm-attendee-tag" required class="w-full text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"></select>
+            <p id="bm-tag-hint" class="text-[10px] text-slate-500 mt-1"></p>
+          </div>
+        </div>
+
+        <!-- Purpose / Title -->
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Judul / Tujuan Penggunaan <span class="text-rose-500">*</span></label>
+          <input type="text" id="bm-title" required placeholder="Contoh: Rapat Evaluasi Q4 / Training Onboarding Batch 12" class="w-full text-sm bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+        </div>
+
+        <!-- Optional 4-Digit PIN -->
+        <div id="bm-pin-wrapper" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700">PIN 4-Digit Opsional</label>
+            <p class="text-[11px] text-slate-500">Melindungi reservasi ini dari ubah/batal oleh orang lain (Admin tetap bisa mengubah).</p>
+          </div>
+          <input type="password" id="bm-pin" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" placeholder="••••" class="w-28 text-center tracking-[0.4em] font-bold text-sm bg-white border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <!-- Footer Buttons -->
+        <div class="pt-2 flex items-center justify-end gap-2 border-t border-slate-100">
+          <button type="button" onclick="closeBookingModal()" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">Batal</button>
+          <button type="submit" id="bm-submit-btn" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+            Konfirmasi Reservasi
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: BOOKING DETAILS & REQUEST THIS SLOT (Section 5 & 7.1)
+       ===================================================================== -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in" onclick="closeDetailModal()">
+    <div id="detail-modal-card" class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden animate-pop-in border border-slate-200" onclick="event.stopPropagation()">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 4: LOGIN UNREAD SLOT REQUESTS POP-UP (Section 7.1)
+       ===================================================================== -->
+  <div id="request-popup-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[85vh] flex flex-col overflow-hidden animate-pop-in border border-amber-200">
+      <div class="p-5 bg-gradient-to-r from-amber-500 to-orange-500 text-white flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          </div>
+          <div>
+            <h3 class="text-base font-bold">Permintaan Slot Masuk</h3>
+            <p class="text-xs text-amber-50">Rekan Anda meminta jadwal ruangan yang sedang Anda pesan.</p>
+          </div>
+        </div>
+      </div>
+      <div id="request-popup-list" class="p-5 overflow-y-auto space-y-3 bg-slate-50/70">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="p-4 border-t border-slate-200 bg-white flex items-center justify-between">
+        <span class="text-[11px] text-slate-500">Menutup pop-up akan menandai permintaan sebagai telah dibaca.</span>
+        <button onclick="closeRequestPopup()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 5: PIN VERIFICATION / CANCEL CONFIRMATION MODAL
+       ===================================================================== -->
+  <div id="action-confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
+    <div id="action-confirm-content" class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden animate-pop-in border border-slate-200">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 6: PROTOTYPE GUIDE MODAL
+       ===================================================================== -->
+  <div id="guide-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in" onclick="closeGuideModal()">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[85vh] flex flex-col overflow-hidden animate-pop-in border border-slate-200" onclick="event.stopPropagation()">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <h3 class="text-base font-bold text-slate-900">Panduan Uji Coba Prototype v1.1</h3>
+        <button onclick="closeGuideModal()" class="p-1.5 rounded-xl hover:bg-slate-200 text-slate-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-3 text-xs text-slate-600 leading-relaxed">
+        <p class="text-slate-700 font-medium">Prototype ini mengimplementasikan seluruh spesifikasi <strong>room-reservation-spec-v1.1.md</strong> secara interaktif dengan penyimpanan lokal (<code>localStorage</code>).</p>
+        <div class="space-y-2">
+          <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-100">
+            <p class="font-bold text-indigo-900">1. Coba Pop-up Permintaan Slot (Bagian 7)</p>
+            <p class="mt-0.5 text-indigo-800">Klik <strong>Ganti Pengguna</strong> dan pilih <strong>Budi Santoso (Marketing)</strong> untuk langsung melihat pop-up permintaan slot masuk dari Siti Rahma. Atau klik reservasi orang lain di linimasa lalu klik <strong>Minta Slot Ini</strong>.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
+            <p class="font-bold text-emerald-900">2. Uji Hak Akses Admin (Bagian 3.3)</p>
+            <p class="mt-0.5 text-emerald-800">Masuk sebagai <strong>Rina Wijaya (Admin)</strong> untuk menggunakan tag peserta <code>Management</code> &amp; <code>Guest</code>, membuka tab <strong>Kelola Admin</strong>, serta mengubah/membatalkan jadwal siapa pun tanpa PIN.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-100">
+            <p class="font-bold text-amber-900">3. Di Luar Jam Kerja &amp; Multi-hari (Bagian 4 &amp; 6.3)</p>
+            <p class="mt-0.5 text-amber-800">Pesan ruangan di luar 08:00–17:00 WIB atau akhir pekan untuk melihat badge otomatis <strong>Di Luar Jam Kerja</strong>. Aktifkan opsi <strong>Multi-hari</strong> untuk memecah reservasi menjadi beberapa hari dengan <code>group_id</code> yang sama.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-100 border border-slate-200">
+            <p class="font-bold text-slate-900">4. Bandingkan Opsi A &amp; Opsi B + Ekspor Log</p>
+            <p class="mt-0.5">Beralih antara <strong>Opsi A (Linimasa Hari/Minggu)</strong> dan <strong>Opsi B (Denah Lantai + Panel Geser)</strong>, lalu cek <strong>Log Reservasi</strong> untuk filter, riwayat perubahan, serta ekspor CSV &amp; Excel.</p>
+          </div>
+        </div>
+      </div>
+      <div class="p-4 border-t border-slate-200 flex items-center justify-between bg-slate-50">
+        <button onclick="confirmResetDemoData()" class="text-xs font-semibold text-rose-600 hover:underline">Reset Data Demo</button>
+        <button onclick="closeGuideModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION CONTAINER (Replaces alert())
+       ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <!-- =====================================================================
+       APPLICATION LOGIC (JAVASCRIPT)
+       ===================================================================== -->
+  <script>
+    /* =========================================================================
+       1. CONSTANTS & MASTER DATA (Spec Sections 2, 3, 4, 9)
+       ========================================================================= */
+    const STORAGE_KEY = 'delta_room_reservation_v1_1_state';
+    const USER_STORAGE_KEY = 'delta_room_reservation_v1_1_active_user';
+
+    const ROLES = ['PIC', 'Marketing', 'Finance', 'Multimedia', 'Management', 'Admin'];
+    const ATTENDEE_TAGS = ['PIC', 'Marketing', 'Finance', 'Multimedia', 'Management', 'Admin', 'Guest'];
+    const ADMIN_ONLY_TAGS = ['Management', 'Guest'];
+
+    const DEFAULT_BUILDINGS = [
+      { id: 'b-a45', code: 'A-45', name: 'Gedung A-45' },
+      { id: 'b-h20', code: 'H-20/21', name: 'Gedung H-20 / H-21' },
+    ];
+
+    const DEFAULT_ROOMS = [
+      {
+        id: 'r-a45-1',
+        building_id: 'b-a45',
+        floor: 1,
+        name: 'Meeting Room A-45 (Lt. 1)',
+        category: 'MEETING',
+        capacity_ideal: 8,
+        capacity_max: 10,
+        facilities: ['TV', 'AC'],
+        is_active: true,
+      },
+      {
+        id: 'r-a45-3',
+        building_id: 'b-a45',
+        floor: 3,
+        name: 'Classroom A-45 (Lt. 3)',
+        category: 'CLASSROOM',
+        capacity_ideal: 15,
+        capacity_max: 20,
+        facilities: ['Projector', 'Mic-Speaker', 'AC'],
+        is_active: true,
+      },
+      {
+        id: 'r-h20-1',
+        building_id: 'b-h20',
+        floor: 1,
+        name: 'Meeting Room H-20/21 (Lt. 1)',
+        category: 'MEETING',
+        capacity_ideal: 7,
+        capacity_max: 10,
+        facilities: ['TV', 'AC'],
+        is_active: true,
+      },
+      {
+        id: 'r-h20-2',
+        building_id: 'b-h20',
+        floor: 2,
+        name: 'Meeting Room H-20/21 (Lt. 2)',
+        category: 'MEETING',
+        capacity_ideal: 5,
+        capacity_max: 10,
+        facilities: ['TV', 'AC'],
+        is_active: true,
+      },
+      {
+        id: 'r-h20-3a',
+        building_id: 'b-h20',
+        floor: 3,
+        name: 'Classroom H-20/21 A (Lt. 3)',
+        category: 'CLASSROOM',
+        capacity_ideal: 15,
+        capacity_max: 20,
+        facilities: ['Projector', 'Mic-Speaker', 'AC'],
+        is_active: true,
+      },
+      {
+        id: 'r-h20-3b',
+        building_id: 'b-h20',
+        floor: 3,
+        name: 'Classroom H-20/21 B (Lt. 3)',
+        category: 'CLASSROOM',
+        capacity_ideal: 15,
+        capacity_max: 20,
+        facilities: ['Projector', 'Mic-Speaker', 'AC'],
+        is_active: true,
+      },
+    ];
+
+    /* =========================================================================
+       2. UI RUNTIME STATE
+       ========================================================================= */
+    let appState = null;
+    let activeUser = null;
+    let currentMainView = 'timeline'; // 'timeline' | 'floorplan' | 'log' | 'admin'
+    let timelineMode = 'day'; // 'day' | 'week'
+    let timelineDate = getTodayStr();
+    let roomCategoryFilter = 'ALL'; // 'ALL' | 'MEETING' | 'CLASSROOM'
+    let logSubTab = 'reservations'; // 'reservations' | 'history'
+    let msgLogOpen = false;
+    let msgLogFilter = 'mine'; // 'mine' | 'all'
+    let activeDrawerRoomId = null;
+    let activeDrawerTab = 'day'; // 'day' | 'week' | 'book'
+
+    /* =========================================================================
+       3. DATE, TIME & HELPER UTILITIES
+       ========================================================================= */
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    }
+
+    function addDays(dateStr, delta) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      dt.setDate(dt.getDate() + delta);
+      return `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())}`;
+    }
+
+    function getMondayOfWeek(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const day = dt.getDay(); // 0=Sun, 1=Mon
+      const diff = day === 0 ? -6 : 1 - day;
+      dt.setDate(dt.getDate() + diff);
+      return `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())}`;
+    }
+
+    function formatDateIndo(dateStr, includeDay = true) {
+      if (!dateStr) return '-';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      return includeDay
+        ? `${days[dt.getDay()]}, ${d} ${months[m - 1]} ${y}`
+        : `${d} ${months[m - 1]} ${y}`;
+    }
+
+    function formatShortDayIndo(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const days = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+      return { dayName: days[dt.getDay()], dayNum: d, isWeekend: dt.getDay() === 0 || dt.getDay() === 6 };
+    }
+
+    function formatDateTimeIndo(isoStr) {
+      if (!isoStr) return '-';
+      const dt = new Date(isoStr);
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      return `${dt.getDate()} ${months[dt.getMonth()]} ${dt.getFullYear()}, ${pad2(dt.getHours())}:${pad2(dt.getMinutes())}`;
+    }
+
+    function timeToMinutes(t) {
+      const [h, m] = t.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function minutesToTime(mins) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return `${pad2(h)}:${pad2(m)}`;
+    }
+
+    function makeDateTime(dateStr, timeStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const [hh, mm] = timeStr.split(':').map(Number);
+      return new Date(y, m - 1, d, hh, mm, 0, 0);
+    }
+
+    /**
+     * Working Hours Rule (Section 4):
+     * Monday to Friday, 08:00–17:00 WIB.
+     * Outside this range (weekend, start < 08:00, or end > 17:00) -> is_outside_hours = true.
+     */
+    function checkOutsideWorkingHours(dateStr, startTime, endTime) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dayOfWeek = new Date(y, m - 1, d).getDay();
+      if (dayOfWeek === 0 || dayOfWeek === 6) return true;
+      const s = timeToMinutes(startTime);
+      const e = timeToMinutes(endTime);
+      return s < 8 * 60 || e > 17 * 60;
+    }
+
+    /**
+     * Computed Reservation Status (Section 8):
+     * "Completed" is calculated dynamically from end_time, never stored.
+     */
+    function getComputedStatus(res) {
+      if (res.status === 'CANCELLED') return 'CANCELLED';
+      const endDt = makeDateTime(res.date, res.end_time);
+      if (new Date() > endDt) return 'COMPLETED';
+      return 'ACTIVE';
+    }
+
+    function getStatusLabelIndo(status) {
+      if (status === 'ACTIVE') return 'Aktif';
+      if (status === 'COMPLETED') return 'Selesai';
+      if (status === 'CANCELLED') return 'Dibatalkan';
+      return status;
+    }
+
+    /**
+     * Simple deterministic PIN hash (for client-side prototype demo)
+     */
+    function hashPin(pin) {
+      if (!pin) return null;
+      return 'pin_' + btoa('dig:' + pin);
+    }
+
+    function uid(prefix) {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /* =========================================================================
+       4. FACILITY & UI SVG ICONS
+       ========================================================================= */
+    function getFacilityIcon(fac) {
+      const map = {
+        TV: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>`,
+        AC: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18l-3 3m3-3l3 3m-3 15l-3-3m3 3l3-3M3 12h18M3 12l3-3m-3 3l3 3m15-3l-3-3m3 3l-3 3"/></svg>`,
+        Projector: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="2"/><circle cx="16" cy="12" r="2.5"/><path d="M6 12h4"/></svg>`,
+        'Mic-Speaker': `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/></svg>`,
+      };
+      return map[fac] || `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>`;
+    }
+
+    function renderFacilityBadges(facilities) {
+      return facilities
+        .map(
+          (f) => `
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-medium border border-slate-200/70" title="${escapeHtml(f)}">
+            ${getFacilityIcon(f)}
+            <span>${escapeHtml(f)}</span>
+          </span>`
+        )
+        .join('');
+    }
+
+    /* =========================================================================
+       5. SEED DATA & STATE PERSISTENCE
+       ========================================================================= */
+    function buildSeedState() {
+      const today = getTodayStr();
+      const tomorrow = addDays(today, 1);
+      const dayAfter = addDays(today, 2);
+      const now = new Date();
+      const nowHour = now.getHours();
+      // Pick realistic live slots around current time so statuses show live variation
+      const liveStart = `${pad2(Math.max(8, Math.min(15, nowHour)))}:00`;
+      const liveEnd = `${pad2(Math.max(9, Math.min(17, nowHour + 2)))}:00`;
+
+      const users = [
+        { id: 'u-rina', name: 'Rina Wijaya', role: 'Admin', created_at: new Date(Date.now() - 86400000 * 15).toISOString() },
+        { id: 'u-budi', name: 'Budi Santoso', role: 'Marketing', created_at: new Date(Date.now() - 86400000 * 12).toISOString() },
+        { id: 'u-siti', name: 'Siti Rahma', role: 'PIC', created_at: new Date(Date.now() - 86400000 * 10).toISOString() },
+        { id: 'u-andi', name: 'Andi Pratama', role: 'Multimedia', created_at: new Date(Date.now() - 86400000 * 8).toISOString() },
+        { id: 'u-dewi', name: 'Dewi Lestari', role: 'Finance', created_at: new Date(Date.now() - 86400000 * 6).toISOString() },
+        { id: 'u-hendra', name: 'Hendra Gunawan', role: 'Management', created_at: new Date(Date.now() - 86400000 * 5).toISOString() },
+      ];
+
+      const groupIdTraining = 'grp_onboarding_batch12';
+
+      const reservations = [
+        {
+          id: 'res_seed_1',
+          group_id: null,
+          room_id: 'r-a45-1',
+          booker_id: 'u-budi',
+          booker_name: 'Budi Santoso',
+          booker_role: 'Marketing',
+          attendee_tag: 'Marketing',
+          assigned_by_admin_id: null,
+          activity_type: 'MEETING',
+          title: 'Sinkronisasi Kampanye Digital Q4',
+          date: today,
+          start_time: liveStart,
+          end_time: liveEnd,
+          is_outside_hours: checkOutsideWorkingHours(today, liveStart, liveEnd),
+          edit_pin_hash: hashPin('1234'),
+          status: 'ACTIVE',
+          cancelled_by: null,
+          created_at: new Date(Date.now() - 3600000 * 5).toISOString(),
+          updated_at: new Date(Date.now() - 3600000 * 5).toISOString(),
+        },
+        {
+          id: 'res_seed_2',
+          group_id: null,
+          room_id: 'r-h20-1',
+          booker_id: 'u-rina',
+          booker_name: 'Rina Wijaya',
+          booker_role: 'Admin',
+          attendee_tag: 'Guest',
+          assigned_by_admin_id: 'u-rina',
+          activity_type: 'MEETING',
+          title: 'Presentasi Kemitraan Vendor Eksternal',
+          date: today,
+          start_time: '14:00',
+          end_time: '16:00',
+          is_outside_hours: checkOutsideWorkingHours(today, '14:00', '16:00'),
+          edit_pin_hash: null,
+          status: 'ACTIVE',
+          cancelled_by: null,
+          created_at: new Date(Date.now() - 3600000 * 4).toISOString(),
+          updated_at: new Date(Date.now() - 3600000 * 4).toISOString(),
+        },
+        {
+          id: 'res_seed_3',
+          group_id: null,
+          room_id: 'r-h20-2',
+          booker_id: 'u-dewi',
+          booker_name: 'Dewi Lestari',
+          booker_role: 'Finance',
+          attendee_tag: 'Finance',
+          assigned_by_admin_id: null,
+          activity_type: 'MEETING',
+          title: 'Audit Internal & Tutup Buku Bulanan',
+          date: today,
+          start_time: '17:30',
+          end_time: '19:30',
+          is_outside_hours: true,
+          edit_pin_hash: null,
+          status: 'ACTIVE',
+          cancelled_by: null,
+          created_at: new Date(Date.now() - 3600000 * 3).toISOString(),
+          updated_at: new Date(Date.now() - 3600000 * 3).toISOString(),
+        },
+        {
+          id: 'res_seed_4a',
+          group_id: groupIdTraining,
+          room_id: 'r-a45-3',
+          booker_id: 'u-siti',
+          booker_name: 'Siti Rahma',
+          booker_role: 'PIC',
+          attendee_tag: 'PIC',
+          assigned_by_admin_id: null,
+          activity_type: 'TRAINING',
+          title: 'Training Onboarding Karyawan Batch 12 (Multi-hari)',
+          date: today,
+          start_time: '09:00',
+          end_time: '12:00',
+          is_outside_hours: checkOutsideWorkingHours(today, '09:00', '12:00'),
+          edit_pin_hash: null,
+          status: 'ACTIVE',
+          cancelled_by: null,
+          created_at: new Date(Date.now() - 86400000).toISOString(),
+          updated_at: new Date(Date.now() - 86400000).toISOString(),
+        },
+        {
+          id: 'res_seed_4b',
+          group_id: groupIdTraining,
+          room_id: 'r-a45-3',
+          booker_id: 'u-siti',
+          booker_name: 'Siti Rahma',
+          booker_role: 'PIC',
+          attendee_tag: 'PIC',
+          assigned_by_admin_id: null,
+          activity_type: 'TRAINING',
+          title: 'Training Onboarding Karyawan Batch 12 (Multi-hari)',
+          date: tomorrow,
+          start_time: '09:00',
+          end_time: '12:00',
+          is_outside_hours: checkOutsideWorkingHours(tomorrow, '09:00', '12:00'),
+          edit_pin_hash: null,
+          status: 'ACTIVE',
+          cancelled_by: null,
+          created_at: new Date(Date.now() - 86400000).toISOString(),
+          updated_at: new Date(Date.now() - 86400000).toISOString(),
+        },
+        {
+          id: 'res_seed_4c',
+          group_id: groupIdTraining,
+          room_id: 'r-a45-3',
+          booker_id: 'u-siti',
+          booker_name: 'Siti Rahma',
+          booker_role: 'PIC',
+          attendee_tag: 'PIC',
+          assigned_by_admin_id: null,
+          activity_type: 'TRAINING',
+          title: 'Training Onboarding Karyawan Batch 12 (Multi-hari)',
+          date: dayAfter,
+          start_time: '09:00',
+          end_time: '12:00',
+          is_outside_hours: checkOutsideWorkingHours(dayAfter, '09:00', '12:00'),
+          edit_pin_hash: null,
+          status: 'ACTIVE',
+          cancelled_by: null,
+          created_at: new Date(Date.now() - 86400000).toISOString(),
+          updated_at: new Date(Date.now() - 86400000).toISOString(),
+        },
+        {
+          id: 'res_seed_5',
+          group_id: null,
+          room_id: 'r-h20-3a',
+          booker_id: 'u-andi',
+          booker_name: 'Andi Pratama',
+          booker_role: 'Multimedia',
+          attendee_tag: 'Multimedia',
+          assigned_by_admin_id: null,
+          activity_type: 'TRAINING',
+          title: 'Workshop Produksi Video & Audio Studio',
+          date: today,
+          start_time: '13:00',
+          end_time: '16:30',
+          is_outside_hours: checkOutsideWorkingHours(today, '13:00', '16:30'),
+          edit_pin_hash: null,
+          status: 'ACTIVE',
+          cancelled_by: null,
+          created_at: new Date(Date.now() - 3600000 * 6).toISOString(),
+          updated_at: new Date(Date.now() - 3600000 * 6).toISOString(),
+        },
+        {
+          id: 'res_seed_6',
+          group_id: null,
+          room_id: 'r-h20-3b',
+          booker_id: 'u-rina',
+          booker_name: 'Rina Wijaya',
+          booker_role: 'Admin',
+          attendee_tag: 'Management',
+          assigned_by_admin_id: 'u-rina',
+          activity_type: 'MEETING',
+          title: 'Townhall Strategi Direksi 2027',
+          date: tomorrow,
+          start_time: '10:00',
+          end_time: '12:00',
+          is_outside_hours: checkOutsideWorkingHours(tomorrow, '10:00', '12:00'),
+          edit_pin_hash: null,
+          status: 'ACTIVE',
+          cancelled_by: null,
+          created_at: new Date(Date.now() - 3600000 * 2).toISOString(),
+          updated_at: new Date(Date.now() - 3600000 * 2).toISOString(),
+        },
+      ];
+
+      // Seed one unread PENDING slot request addressed to Budi Santoso so switching to Budi demonstrates the Login Pop-up immediately!
+      const slot_requests = [
+        {
+          id: 'req_seed_1',
+          reservation_id: 'res_seed_1',
+          requester_id: 'u-siti',
+          requester_name: 'Siti Rahma',
+          requester_role: 'PIC',
+          recipient_id: 'u-budi',
+          recipient_name: 'Budi Santoso',
+          recipient_role: 'Marketing',
+          room_id: 'r-a45-1',
+          date: today,
+          start_time: liveStart,
+          end_time: liveEnd,
+          response: 'PENDING',
+          created_at: new Date(Date.now() - 1800000).toISOString(),
+          read_at: null,
+          responded_at: null,
+        },
+        {
+          id: 'req_seed_2',
+          reservation_id: 'res_seed_5',
+          requester_id: 'u-dewi',
+          requester_name: 'Dewi Lestari',
+          requester_role: 'Finance',
+          recipient_id: 'u-andi',
+          recipient_name: 'Andi Pratama',
+          recipient_role: 'Multimedia',
+          room_id: 'r-h20-3a',
+          date: today,
+          start_time: '13:00',
+          end_time: '16:30',
+          response: 'KEPT',
+          created_at: new Date(Date.now() - 7200000).toISOString(),
+          read_at: new Date(Date.now() - 5400000).toISOString(),
+          responded_at: new Date(Date.now() - 5400000).toISOString(),
+        },
+      ];
+
+      const reservation_history = [
+        {
+          id: 'hist_seed_1',
+          reservation_id: 'res_seed_1',
+          action: 'CREATED',
+          changed_by: 'Budi Santoso',
+          old_values: null,
+          new_values: { room: 'Meeting Room A-45 (Lt. 1)', date: today, time: `${liveStart}–${liveEnd}`, title: 'Sinkronisasi Kampanye Digital Q4' },
+          changed_at: new Date(Date.now() - 3600000 * 5).toISOString(),
+        },
+        {
+          id: 'hist_seed_2',
+          reservation_id: 'res_seed_1',
+          action: 'REQUESTED',
+          changed_by: 'Siti Rahma',
+          old_values: null,
+          new_values: { request_to: 'Budi Santoso', status: 'PENDING' },
+          changed_at: new Date(Date.now() - 1800000).toISOString(),
+        },
+        {
+          id: 'hist_seed_3',
+          reservation_id: 'res_seed_5',
+          action: 'RESPONDED',
+          changed_by: 'Andi Pratama',
+          old_values: { response: 'PENDING' },
+          new_values: { response: 'KEPT' },
+          changed_at: new Date(Date.now() - 5400000).toISOString(),
+        },
+      ];
+
+      return {
+        buildings: JSON.parse(JSON.stringify(DEFAULT_BUILDINGS)),
+        rooms: JSON.parse(JSON.stringify(DEFAULT_ROOMS)),
+        users,
+        reservations,
+        slot_requests,
+        reservation_history,
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.rooms && parsed.reservations && parsed.users) {
+            appState = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.error('Failed to load state from localStorage:', e);
+      }
+      appState = buildSeedState();
+      saveState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('Failed to save state:', e);
+      }
+    }
+
+    function loadActiveUser() {
+      try {
+        const raw = localStorage.getItem(USER_STORAGE_KEY);
+        if (raw) {
+          const savedName = JSON.parse(raw);
+          // Strict exact case-sensitive match
+          const found = appState.users.find((u) => u.name === savedName);
+          if (found) {
+            activeUser = found;
+            return;
+          }
+        }
+      } catch (e) {
+        console.error('Failed to load active user:', e);
+      }
+      activeUser = null;
+    }
+
+    function setActiveUser(user) {
+      activeUser = user;
+      try {
+        localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user.name));
+      } catch (e) {
+        console.error(e);
+      }
+      updateHeaderUserUI();
+      checkUnreadRequestsPopup();
+      renderAll();
+    }
+
+    function getRoomById(id) {
+      return appState.rooms.find((r) => r.id === id);
+    }
+
+    function getBuildingById(id) {
+      return appState.buildings.find((b) => b.id === id);
+    }
+
+    function logHistory(reservationId, action, oldValues, newValues) {
+      appState.reservation_history.unshift({
+        id: uid('hist'),
+        reservation_id: reservationId,
+        action,
+        changed_by: activeUser ? activeUser.name : 'Sistem',
+        old_values: oldValues,
+        new_values: newValues,
+        changed_at: new Date().toISOString(),
+      });
+    }
+
+    /* =========================================================================
+       6. CORE BUSINESS LOGIC (OVERLAP, LIVE STATUS, NEXT AVAILABLE)
+       ========================================================================= */
+    function findOverlappingBooking(roomId, dateStr, startTime, endTime, excludeResId = null) {
+      const s = timeToMinutes(startTime);
+      const e = timeToMinutes(endTime);
+      return appState.reservations.find((r) => {
+        if (r.status !== 'ACTIVE') return false;
+        if (r.room_id !== roomId) return false;
+        if (r.date !== dateStr) return false;
+        if (excludeResId && r.id === excludeResId) return false;
+        const rs = timeToMinutes(r.start_time);
+        const re = timeToMinutes(r.end_time);
+        return s < re && e > rs;
+      });
+    }
+
+    /**
+     * Computes live room status for today:
+     * - IN_USE (Sedang Digunakan) + next available time
+     * - UPCOMING (Akan Datang) if a booking starts within the next 60 mins or later today
+     * - AVAILABLE (Tersedia)
+     */
+    function getRoomLiveStatus(roomId) {
+      const today = getTodayStr();
+      const now = new Date();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+
+      const todaysBookings = appState.reservations
+        .filter((r) => r.room_id === roomId && r.date === today && r.status === 'ACTIVE')
+        .sort((a, b) => timeToMinutes(a.start_time) - timeToMinutes(b.start_time));
+
+      const currentBooking = todaysBookings.find(
+        (r) => nowMins >= timeToMinutes(r.start_time) && nowMins < timeToMinutes(r.end_time)
+      );
+
+      if (currentBooking) {
+        // Calculate continuous occupied end time for "Tersedia Berikutnya"
+        let freeAtMins = timeToMinutes(currentBooking.end_time);
+        for (const b of todaysBookings) {
+          const bs = timeToMinutes(b.start_time);
+          const be = timeToMinutes(b.end_time);
+          if (bs <= freeAtMins && be > freeAtMins) {
+            freeAtMins = be;
+          }
+        }
+        const diffMins = Math.max(1, freeAtMins - nowMins);
+        const hrs = Math.floor(diffMins / 60);
+        const rem = diffMins % 60;
+        const countdown = hrs > 0 ? `${hrs}j ${rem}m lagi` : `${rem} menit lagi`;
+        return {
+          code: 'IN_USE',
+          label: 'Sedang Digunakan',
+          badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+          dotClass: 'bg-rose-500',
+          currentBooking,
+          nextAvailableText: `Tersedia pkl ${minutesToTime(freeAtMins)} (${countdown})`,
+        };
+      }
+
+      const nextBooking = todaysBookings.find((r) => timeToMinutes(r.start_time) > nowMins);
+      if (nextBooking) {
+        const diffToNext = timeToMinutes(nextBooking.start_time) - nowMins;
+        if (diffToNext <= 90) {
+          return {
+            code: 'UPCOMING',
+            label: 'Akan Datang',
+            badgeClass: 'bg-amber-50 text-amber-700 border-amber-200',
+            dotClass: 'bg-amber-500',
+            currentBooking: null,
+            nextBooking,
+            nextAvailableText: `Terpakai pkl ${nextBooking.start_time} (${diffToNext}m lagi)`,
+          };
+        }
+        return {
+          code: 'AVAILABLE',
+          label: 'Tersedia',
+          badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+          dotClass: 'bg-emerald-500',
+          currentBooking: null,
+          nextBooking,
+          nextAvailableText: `Bebas s/d pkl ${nextBooking.start_time}`,
+        };
+      }
+
+      return {
+        code: 'AVAILABLE',
+        label: 'Tersedia',
+        badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        dotClass: 'bg-emerald-500',
+        currentBooking: null,
+        nextBooking: null,
+        nextAvailableText: 'Tersedia sepanjang hari ini',
+      };
+    }
+
+    /* =========================================================================
+       7. TOAST NOTIFICATIONS (Zero alert() / confirm())
+       ========================================================================= */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-600 text-white border-emerald-700',
+        error: 'bg-rose-600 text-white border-rose-700',
+        warning: 'bg-amber-500 text-white border-amber-600',
+        info: 'bg-slate-800 text-white border-slate-900',
+      };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs font-semibold flex items-center justify-between gap-3 animate-pop-in ${colors[type] || colors.info}`;
+      toast.innerHTML = `
+        <span>${escapeHtml(message)}</span>
+        <button onclick="this.parentElement.remove()" class="opacity-80 hover:opacity-100 shrink-0">&times;</button>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 4200);
+    }
+
+    /* =========================================================================
+       8. NAVIGATION & HEADER STATE
+       ========================================================================= */
+    function updateHeaderUserUI() {
+      const nameEl = document.getElementById('header-user-name');
+      const roleEl = document.getElementById('header-user-role');
+      const adminNav = document.getElementById('nav-admin');
+      const mAdminNav = document.getElementById('mnav-admin');
+
+      if (!activeUser) {
+        nameEl.textContent = 'Belum Masuk';
+        roleEl.textContent = '-';
+        adminNav.classList.add('hidden');
+        mAdminNav.classList.add('hidden');
+        return;
+      }
+
+      nameEl.textContent = activeUser.name;
+      roleEl.textContent = activeUser.role;
+      roleEl.className =
+        activeUser.role === 'Admin'
+          ? 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700'
+          : 'text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600';
+
+      if (activeUser.role === 'Admin') {
+        adminNav.classList.remove('hidden');
+        mAdminNav.classList.remove('hidden');
+      } else {
+        adminNav.classList.add('hidden');
+        mAdminNav.classList.add('hidden');
+        if (currentMainView === 'admin') {
+          switchMainView('timeline');
+        }
+      }
+    }
+
+    function switchMainView(view) {
+      currentMainView = view;
+      ['timeline', 'floorplan', 'log', 'admin'].forEach((v) => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
+        const btn = document.getElementById(`nav-${v}`);
+        const mbtn = document.getElementById(`mnav-${v}`);
+        if (btn) {
+          btn.className =
+            v === view
+              ? 'nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 bg-white text-indigo-700 shadow-xs'
+              : 'nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900';
+          if (v === 'admin' && (!activeUser || activeUser.role !== 'Admin')) btn.classList.add('hidden');
+        }
+        if (mbtn) {
+          mbtn.className =
+            v === view
+              ? 'mnav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-indigo-600 text-white'
+              : 'mnav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-100 text-slate-600';
+          if (v === 'admin' && (!activeUser || activeUser.role !== 'Admin')) mbtn.classList.add('hidden');
+        }
+      });
+      renderAll();
+    }
+
+    function renderAll() {
+      updateUnreadBadge();
+      if (currentMainView === 'timeline') {
+        renderBuildingCards();
+        renderTimeline();
+      } else if (currentMainView === 'floorplan') {
+        renderFloorPlan();
+        if (activeDrawerRoomId) renderRoomDrawerContent(activeDrawerRoomId);
+      } else if (currentMainView === 'log') {
+        populateLogRoomDropdown();
+        renderReservationLog();
+      } else if (currentMainView === 'admin') {
+        renderAdminPanel();
+      }
+      if (msgLogOpen) renderMessageLog();
+    }
+
+    /* =========================================================================
+       9. OPTION A: BUILDING/FLOOR CARDS + RESOURCE TIMELINE
+       ========================================================================= */
+    function setRoomCategoryFilter(cat) {
+      roomCategoryFilter = cat;
+      ['ALL', 'MEETING', 'CLASSROOM'].forEach((c) => {
+        const el = document.getElementById(`filter-${c}`);
+        el.className =
+          c === cat
+            ? 'cat-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-indigo-600 text-white shadow-xs'
+            : 'cat-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-slate-100 text-slate-600 hover:bg-slate-200';
+      });
+      renderBuildingCards();
+      renderTimeline();
+    }
+
+    function getFilteredRooms() {
+      return appState.rooms.filter((r) => {
+        if (!r.is_active) return false;
+        if (roomCategoryFilter === 'ALL') return true;
+        return r.category === roomCategoryFilter;
+      });
+    }
+
+    function renderBuildingCards() {
+      const container = document.getElementById('building-cards-container');
+      const rooms = getFilteredRooms();
+
+      // Update filter counts
+      const activeRooms = appState.rooms.filter((r) => r.is_active);
+      document.getElementById('filter-ALL').textContent = `Semua (${activeRooms.length})`;
+      document.getElementById('filter-MEETING').textContent = `Meeting Room (${activeRooms.filter((r) => r.category === 'MEETING').length})`;
+      document.getElementById('filter-CLASSROOM').textContent = `Classroom (${activeRooms.filter((r) => r.category === 'CLASSROOM').length})`;
+
+      container.innerHTML = appState.buildings
+        .map((building) => {
+          const bRooms = rooms.filter((r) => r.building_id === building.id).sort((a, b) => a.floor - b.floor);
+          if (bRooms.length === 0) return '';
+
+          // Group by floor
+          const floors = [...new Set(bRooms.map((r) => r.floor))].sort((a, b) => a - b);
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col">
+              <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">${escapeHtml(building.code)}</span>
+                  <h3 class="text-sm font-bold text-slate-900">${escapeHtml(building.name)}</h3>
+                </div>
+                <span class="text-[11px] font-semibold text-slate-500">${bRooms.length} Ruangan</span>
+              </div>
+              <div class="p-3.5 space-y-3 flex-1">
+                ${floors
+                  .map((floor) => {
+                    const floorRooms = bRooms.filter((r) => r.floor === floor);
+                    return `
+                      <div class="space-y-2">
+                        <div class="flex items-center gap-2">
+                          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Lantai ${floor}</span>
+                          <div class="h-px bg-slate-100 flex-1"></div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          ${floorRooms
+                            .map((room) => {
+                              const st = getRoomLiveStatus(room.id);
+                              return `
+                                <div class="group rounded-xl border border-slate-200 hover:border-indigo-300 bg-white p-3 transition shadow-2xs hover:shadow-sm flex flex-col justify-between gap-2.5">
+                                  <div>
+                                    <div class="flex items-start justify-between gap-2">
+                                      <div class="flex items-center gap-1.5 flex-wrap">
+                                        <span class="px-1.5 py-0.5 rounded-md bg-slate-800 text-white text-[10px] font-bold">Lt. ${room.floor}</span>
+                                        <span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold ${room.category === 'CLASSROOM' ? 'bg-emerald-50 text-emerald-700' : 'bg-indigo-50 text-indigo-700'}">
+                                          ${room.category === 'CLASSROOM' ? 'Classroom' : 'Meeting Room'}
+                                        </span>
+                                      </div>
+                                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${st.badgeClass}">
+                                        <span class="w-1.5 h-1.5 rounded-full ${st.dotClass}"></span>
+                                        ${st.label}
+                                      </span>
+                                    </div>
+                                    <h4 class="text-xs font-bold text-slate-900 mt-1.5 leading-snug">${escapeHtml(room.name)}</h4>
+                                    <div class="flex items-center gap-2 mt-1.5 text-[11px] text-slate-600">
+                                      <span class="inline-flex items-center gap-1 font-semibold text-slate-700" title="Kapasitas Ideal – Maksimal">
+                                        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                        ${room.capacity_ideal}–${room.capacity_max} org
+                                      </span>
+                                    </div>
+                                    <div class="flex flex-wrap gap-1 mt-2">
+                                      ${renderFacilityBadges(room.facilities)}
+                                    </div>
+                                  </div>
+                                  <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                                    <span class="text-[10px] font-medium text-slate-500 truncate" title="${escapeHtml(st.nextAvailableText)}">${escapeHtml(st.nextAvailableText)}</span>
+                                    <button onclick="openBookingModal({ roomId: '${room.id}', date: '${timelineDate}' })" class="shrink-0 text-[11px] font-bold text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50 px-2 py-1 rounded-lg transition">
+                                      + Pesan
+                                    </button>
+                                  </div>
+                                </div>
+                              `;
+                            })
+                            .join('')}
+                        </div>
+                      </div>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function setTimelineMode(mode) {
+      timelineMode = mode;
+      renderTimeline();
+    }
+
+    function shiftTimelineDate(delta) {
+      const step = timelineMode === 'week' ? delta * 7 : delta;
+      timelineDate = addDays(timelineDate, step);
+      renderTimeline();
+    }
+
+    function resetTimelineToday() {
+      timelineDate = getTodayStr();
+      renderTimeline();
+    }
+
+    function onTimelineDateInput(val) {
+      if (val) {
+        timelineDate = val;
+        renderTimeline();
+      }
+    }
+
+    function renderTimeline() {
+      document.getElementById('timeline-date-picker').value = timelineDate;
+      const modeDayBtn = document.getElementById('mode-day');
+      const modeWeekBtn = document.getElementById('mode-week');
+      modeDayBtn.className =
+        timelineMode === 'day'
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-indigo-700 shadow-xs'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900';
+      modeWeekBtn.className =
+        timelineMode === 'week'
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-indigo-700 shadow-xs'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900';
+
+      if (timelineMode === 'day') {
+        document.getElementById('timeline-date-label').textContent = formatDateIndo(timelineDate, true);
+        renderDayTimeline();
+      } else {
+        const monday = getMondayOfWeek(timelineDate);
+        const sunday = addDays(monday, 6);
+        document.getElementById('timeline-date-label').textContent = `${formatDateIndo(monday, false)} – ${formatDateIndo(sunday, false)}`;
+        renderWeekTimeline(monday);
+      }
+    }
+
+    function renderDayTimeline() {
+      const wrapper = document.getElementById('timeline-grid-wrapper');
+      const rooms = getFilteredRooms();
+      // Hours from 07:00 to 20:00 (13 hour columns so Outside Working Hours <08:00 and >=17:00 are clearly visible)
+      const startHour = 7;
+      const endHour = 20;
+      const totalHours = endHour - startHour;
+      const totalMins = totalHours * 60;
+      const hours = Array.from({ length: totalHours }, (_, i) => startHour + i);
+
+      const [y, m, d] = timelineDate.split('-').map(Number);
+      const dayOfWeek = new Date(y, m - 1, d).getDay();
+      const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
+
+      // Current time red line if viewing today
+      const isToday = timelineDate === getTodayStr();
+      const now = new Date();
+      const nowMinsFromStart = (now.getHours() - startHour) * 60 + now.getMinutes();
+      const showNowLine = isToday && nowMinsFromStart >= 0 && nowMinsFromStart <= totalMins;
+      const nowLeftPct = (nowMinsFromStart / totalMins) * 100;
+
+      wrapper.innerHTML = `
+        <div class="min-w-[920px]">
+          <!-- Column Headers -->
+          <div class="flex border-b border-slate-200 bg-slate-50/90 sticky top-0 z-10">
+            <div class="w-56 shrink-0 px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-r border-slate-200">
+              Ruangan
+            </div>
+            <div class="flex-1 grid" style="grid-template-columns: repeat(${totalHours}, minmax(0, 1fr));">
+              ${hours
+                .map((h) => {
+                  const outside = isWeekend || h < 8 || h >= 17;
+                  return `
+                    <div class="py-2 text-center border-r border-slate-200/70 text-[11px] font-semibold ${outside ? 'bg-amber-50/70 text-amber-700' : 'text-slate-600'}">
+                      ${pad2(h)}:00
+                      ${outside && h === 17 ? '<span class="block text-[9px] font-normal text-amber-600">Luar Jam</span>' : ''}
+                    </div>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+
+          <!-- Room Rows -->
+          <div class="divide-y divide-slate-200">
+            ${rooms
+              .map((room) => {
+                const roomBookings = appState.reservations.filter(
+                  (r) => r.room_id === room.id && r.date === timelineDate && r.status === 'ACTIVE'
+                );
+                const building = getBuildingById(room.building_id);
+                return `
+                  <div class="flex min-h-[76px] hover:bg-slate-50/50 transition">
+                    <!-- Room Label Column -->
+                    <div class="w-56 shrink-0 px-3.5 py-2.5 border-r border-slate-200 flex flex-col justify-center bg-white">
+                      <div class="flex items-center gap-1.5">
+                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">${escapeHtml(building.code)}</span>
+                        <span class="text-[10px] font-semibold text-slate-400">Lt. ${room.floor} • ${room.capacity_ideal}–${room.capacity_max}</span>
+                      </div>
+                      <p class="text-xs font-bold text-slate-800 mt-1 leading-tight">${escapeHtml(room.name)}</p>
+                    </div>
+
+                    <!-- Interactive Hour Cells + Booking Overlay -->
+                    <div class="flex-1 relative">
+                      <!-- Clickable Empty Hour Grid -->
+                      <div class="absolute inset-0 grid" style="grid-template-columns: repeat(${totalHours}, minmax(0, 1fr));">
+                        ${hours
+                          .map((h) => {
+                            const outside = isWeekend || h < 8 || h >= 17;
+                            const slotStart = `${pad2(h)}:00`;
+                            const slotEnd = `${pad2(Math.min(23, h + 1))}:00`;
+                            return `
+                              <button
+                                type="button"
+                                onclick="openBookingModal({ roomId: '${room.id}', date: '${timelineDate}', startTime: '${slotStart}', endTime: '${slotEnd}' })"
+                                class="h-full border-r border-slate-100 hover:bg-indigo-50/70 transition cursor-pointer group relative ${outside ? 'outside-hours-bg' : ''}"
+                                title="Klik untuk pesan ${escapeHtml(room.name)} pukul ${slotStart}–${slotEnd}"
+                              >
+                                <span class="opacity-0 group-hover:opacity-100 text-[10px] font-semibold text-indigo-600">+ Pesan</span>
+                              </button>
+                            `;
+                          })
+                          .join('')}
+                      </div>
+
+                      <!-- Current Time Indicator -->
+                      ${
+                        showNowLine
+                          ? `<div class="absolute top-0 bottom-0 w-0.5 bg-rose-500 z-10 pointer-events-none" style="left: ${nowLeftPct}%;">
+                               <div class="w-2 h-2 rounded-full bg-rose-500 -ml-[3px] -mt-1"></div>
+                             </div>`
+                          : ''
+                      }
+
+                      <!-- Booked Blocks -->
+                      ${roomBookings
+                        .map((b) => {
+                          const sMins = Math.max(startHour * 60, timeToMinutes(b.start_time));
+                          const eMins = Math.min(endHour * 60, timeToMinutes(b.end_time));
+                          if (eMins <= sMins) return '';
+                          const leftPct = ((sMins - startHour * 60) / totalMins) * 100;
+                          const widthPct = ((eMins - sMins) / totalMins) * 100;
+                          const isTraining = b.activity_type === 'TRAINING';
+                          const pillBg = isTraining
+                            ? 'bg-emerald-600 hover:bg-emerald-700 border-emerald-700 text-white'
+                            : 'bg-indigo-600 hover:bg-indigo-700 border-indigo-700 text-white';
+
+                          return `
+                            <button
+                              type="button"
+                              onclick="openDetailModal('${b.id}')"
+                              style="left: calc(${leftPct}% + 2px); width: calc(${widthPct}% - 4px);"
+                              class="absolute top-2 bottom-2 z-10 rounded-xl border px-2.5 py-1.5 text-left shadow-sm transition flex flex-col justify-between overflow-hidden cursor-pointer ${pillBg}"
+                              title="${escapeHtml(b.title)} (${b.start_time}–${b.end_time})"
+                            >
+                              <div class="flex items-center justify-between gap-1">
+                                <span class="text-[11px] font-bold truncate">${escapeHtml(b.booker_name)} • ${escapeHtml(b.booker_role)}</span>
+                                ${
+                                  b.is_outside_hours
+                                    ? `<span class="shrink-0 px-1.5 py-0.5 rounded bg-amber-400 text-amber-950 text-[9px] font-extrabold" title="Di Luar Jam Kerja">Luar Jam</span>`
+                                    : ''
+                                }
+                              </div>
+                              <div class="flex items-center justify-between gap-1 text-[10px] opacity-90">
+                                <span class="truncate">${escapeHtml(b.title)}</span>
+                                <span class="shrink-0 font-mono font-semibold">${b.start_time}–${b.end_time}</span>
+                              </div>
+                            </button>
+                          `;
+                        })
+                        .join('')}
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWeekTimeline(mondayStr) {
+      const wrapper = document.getElementById('timeline-grid-wrapper');
+      const rooms = getFilteredRooms();
+      const weekDays = Array.from({ length: 7 }, (_, i) => addDays(mondayStr, i));
+      const todayStr = getTodayStr();
+
+      wrapper.innerHTML = `
+        <div class="min-w-[960px]">
+          <div class="flex border-b border-slate-200 bg-slate-50/90">
+            <div class="w-56 shrink-0 px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-r border-slate-200">
+              Ruangan
+            </div>
+            <div class="flex-1 grid grid-cols-7">
+              ${weekDays
+                .map((dStr) => {
+                  const info = formatShortDayIndo(dStr);
+                  const isToday = dStr === todayStr;
+                  return `
+                    <div class="py-2 px-2 text-center border-r border-slate-200/70 ${info.isWeekend ? 'bg-amber-50/60' : ''} ${isToday ? 'bg-indigo-50/80' : ''}">
+                      <span class="block text-[10px] font-bold uppercase ${isToday ? 'text-indigo-700' : info.isWeekend ? 'text-amber-700' : 'text-slate-500'}">${info.dayName}</span>
+                      <span class="inline-flex items-center justify-center w-6 h-6 mt-0.5 rounded-full text-xs font-bold ${isToday ? 'bg-indigo-600 text-white' : 'text-slate-800'}">${info.dayNum}</span>
+                    </div>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200">
+            ${rooms
+              .map((room) => {
+                const building = getBuildingById(room.building_id);
+                return `
+                  <div class="flex min-h-[104px]">
+                    <div class="w-56 shrink-0 px-3.5 py-3 border-r border-slate-200 flex flex-col justify-center bg-white">
+                      <div class="flex items-center gap-1.5">
+                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">${escapeHtml(building.code)}</span>
+                        <span class="text-[10px] font-semibold text-slate-400">Lt. ${room.floor} • ${room.capacity_ideal}–${room.capacity_max}</span>
+                      </div>
+                      <p class="text-xs font-bold text-slate-800 mt-1 leading-tight">${escapeHtml(room.name)}</p>
+                    </div>
+                    <div class="flex-1 grid grid-cols-7">
+                      ${weekDays
+                        .map((dStr) => {
+                          const info = formatShortDayIndo(dStr);
+                          const dayBookings = appState.reservations
+                            .filter((r) => r.room_id === room.id && r.date === dStr && r.status === 'ACTIVE')
+                            .sort((a, b) => timeToMinutes(a.start_time) - timeToMinutes(b.start_time));
+                          return `
+                            <div class="p-1.5 border-r border-slate-100 flex flex-col gap-1 ${info.isWeekend ? 'outside-hours-bg' : 'bg-white'}">
+                              ${dayBookings
+                                .map((b) => {
+                                  const isTraining = b.activity_type === 'TRAINING';
+                                  const cls = isTraining
+                                    ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                                    : 'bg-indigo-600 hover:bg-indigo-700 text-white';
+                                  return `
+                                    <button onclick="openDetailModal('${b.id}')" class="w-full text-left rounded-lg px-2 py-1 text-[10px] shadow-2xs transition ${cls}">
+                                      <div class="flex items-center justify-between gap-1 font-bold">
+                                        <span class="truncate">${escapeHtml(b.booker_name)}</span>
+                                        ${b.is_outside_hours ? '<span class="w-2 h-2 rounded-full bg-amber-300 shrink-0" title="Di Luar Jam Kerja"></span>' : ''}
+                                      </div>
+                                      <div class="opacity-90 font-mono text-[9px]">${b.start_time}–${b.end_time}</div>
+                                    </button>
+                                  `;
+                                })
+                                .join('')}
+                              <button onclick="openBookingModal({ roomId: '${room.id}', date: '${dStr}' })" class="mt-auto w-full py-1 rounded-lg border border-dashed border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/70 text-[10px] font-semibold text-slate-400 hover:text-indigo-600 transition">
+                                + Pesan
+                              </button>
+                            </div>
+                          `;
+                        })
+                        .join('')}
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       10. OPTION B: FLOOR-PLAN SCHEMATIC + SLIDE-OVER DRAWER
+       ========================================================================= */
+    function renderFloorPlan() {
+      const canvas = document.getElementById('floorplan-canvas');
+      const activeRooms = appState.rooms.filter((r) => r.is_active);
+
+      canvas.innerHTML = appState.buildings
+        .map((building) => {
+          const bRooms = activeRooms.filter((r) => r.building_id === building.id);
+          const floors = [...new Set(bRooms.map((r) => r.floor))].sort((a, b) => b - a); // Top floor on top (architectural)
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+              <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-2 py-0.5 rounded-lg bg-indigo-500 text-xs font-bold">${escapeHtml(building.code)}</span>
+                  <h3 class="text-sm font-bold">${escapeHtml(building.name)}</h3>
+                </div>
+                <span class="text-[11px] text-slate-300">Skematik Lantai</span>
+              </div>
+
+              <div class="p-4 space-y-4 floorplan-grid flex-1">
+                ${floors
+                  .map((floor) => {
+                    const floorRooms = bRooms.filter((r) => r.floor === floor);
+                    return `
+                      <div class="bg-white/95 rounded-2xl border-2 border-slate-300/90 p-3.5 shadow-xs space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-800">
+                            <span class="w-6 h-6 rounded-lg bg-slate-800 text-white flex items-center justify-center text-[11px]">L${floor}</span>
+                            Lantai ${floor} — ${escapeHtml(building.code)}
+                          </span>
+                          <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Koridor Utama</span>
+                        </div>
+
+                        <!-- Architectural Corridor Visual + Room Tiles -->
+                        <div class="grid grid-cols-1 ${floorRooms.length > 1 ? 'sm:grid-cols-2' : ''} gap-3">
+                          ${floorRooms
+                            .map((room) => {
+                              const st = getRoomLiveStatus(room.id);
+                              const tileColors =
+                                st.code === 'IN_USE'
+                                  ? 'bg-rose-50/90 border-rose-300 hover:border-rose-500'
+                                  : st.code === 'UPCOMING'
+                                  ? 'bg-amber-50/90 border-amber-300 hover:border-amber-500'
+                                  : 'bg-emerald-50/70 border-emerald-300 hover:border-emerald-500';
+                              const isClassroom = room.category === 'CLASSROOM';
+
+                              return `
+                                <button
+                                  type="button"
+                                  onclick="openRoomDrawer('${room.id}')"
+                                  class="text-left rounded-xl border-2 p-3.5 transition-all hover:shadow-md active:scale-[0.99] flex flex-col justify-between gap-3 relative overflow-hidden ${tileColors}"
+                                >
+                                  <!-- Schematic Seating SVG Sketch -->
+                                  <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${st.badgeClass}">
+                                        <span class="w-1.5 h-1.5 rounded-full ${st.dotClass}"></span>
+                                        ${st.label}
+                                      </span>
+                                      <h4 class="text-sm font-bold text-slate-900 mt-1.5">${escapeHtml(room.name)}</h4>
+                                      <p class="text-[11px] font-semibold text-slate-600 mt-0.5">Kapasitas: ${room.capacity_ideal}–${room.capacity_max} orang</p>
+                                    </div>
+                                    <div class="w-14 h-12 rounded-lg bg-white/80 border border-slate-200/80 flex items-center justify-center shrink-0 text-slate-400">
+                                      ${
+                                        isClassroom
+                                          ? `<svg class="w-9 h-9" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="1.5">
+                                               <rect x="6" y="3" width="24" height="3" rx="1" fill="currentColor" opacity="0.25"/>
+                                               <rect x="5" y="10" width="10" height="4" rx="1"/><rect x="21" y="10" width="10" height="4" rx="1"/>
+                                               <rect x="5" y="18" width="10" height="4" rx="1"/><rect x="21" y="18" width="10" height="4" rx="1"/>
+                                               <rect x="5" y="25" width="10" height="4" rx="1"/><rect x="21" y="25" width="10" height="4" rx="1"/>
+                                             </svg>`
+                                          : `<svg class="w-9 h-9" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="1.5">
+                                               <rect x="9" y="8" width="18" height="16" rx="4" fill="currentColor" opacity="0.18"/>
+                                               <circle cx="14" cy="4" r="2"/><circle cx="22" cy="4" r="2"/>
+                                               <circle cx="14" cy="28" r="2"/><circle cx="22" cy="28" r="2"/>
+                                               <circle cx="5" cy="16" r="2"/><circle cx="31" cy="16" r="2"/>
+                                             </svg>`
+                                      }
+                                    </div>
+                                  </div>
+
+                                  <div class="flex flex-wrap gap-1">
+                                    ${renderFacilityBadges(room.facilities)}
+                                  </div>
+
+                                  <div class="pt-2 border-t border-slate-900/10 flex items-center justify-between text-[11px]">
+                                    <span class="font-medium text-slate-700 truncate">
+                                      ${st.currentBooking ? `Dipakai: <strong>${escapeHtml(st.currentBooking.booker_name)}</strong>` : escapeHtml(st.nextAvailableText)}
+                                    </span>
+                                    <span class="font-bold text-indigo-700 shrink-0 ml-2">Buka &rarr;</span>
+                                  </div>
+                                </button>
+                              `;
+                            })
+                            .join('')}
+                        </div>
+                      </div>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function openRoomDrawer(roomId, tab = 'day') {
+      activeDrawerRoomId = roomId;
+      activeDrawerTab = tab;
+      document.getElementById('room-drawer-backdrop').classList.remove('hidden');
+      renderRoomDrawerContent(roomId);
+    }
+
+    function closeRoomDrawer() {
+      activeDrawerRoomId = null;
+      document.getElementById('room-drawer-backdrop').classList.add('hidden');
+    }
+
+    function setDrawerTab(tab) {
+      activeDrawerTab = tab;
+      if (activeDrawerRoomId) renderRoomDrawerContent(activeDrawerRoomId);
+    }
+
+    function renderRoomDrawerContent(roomId) {
+      const room = getRoomById(roomId);
+      if (!room) return;
+      const building = getBuildingById(room.building_id);
+      const st = getRoomLiveStatus(roomId);
+      const today = getTodayStr();
+      const monday = getMondayOfWeek(today);
+      const weekEnd = addDays(monday, 6);
+
+      const dayBookings = appState.reservations
+        .filter((r) => r.room_id === roomId && r.date === today && r.status === 'ACTIVE')
+        .sort((a, b) => timeToMinutes(a.start_time) - timeToMinutes(b.start_time));
+
+      const weekBookings = appState.reservations
+        .filter((r) => r.room_id === roomId && r.date >= monday && r.date <= weekEnd && r.status === 'ACTIVE')
+        .sort((a, b) => (a.date === b.date ? timeToMinutes(a.start_time) - timeToMinutes(b.start_time) : a.date.localeCompare(b.date)));
+
+      const container = document.getElementById('room-drawer-content');
+      container.innerHTML = `
+        <!-- Drawer Header -->
+        <div class="p-5 bg-slate-900 text-white flex items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-indigo-500 text-[10px] font-bold">${escapeHtml(building.code)} • Lt. ${room.floor}</span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${st.badgeClass}">
+                <span class="w-1.5 h-1.5 rounded-full ${st.dotClass}"></span>${st.label}
+              </span>
+            </div>
+            <h3 class="text-lg font-bold mt-2">${escapeHtml(room.name)}</h3>
+            <p class="text-xs text-slate-300 mt-0.5">Kapasitas ${room.capacity_ideal}–${room.capacity_max} orang • ${room.category === 'CLASSROOM' ? 'Classroom' : 'Meeting Room'}</p>
+          </div>
+          <button onclick="closeRoomDrawer()" class="p-1.5 rounded-xl hover:bg-white/10 text-slate-300 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Facilities & Current User Strip -->
+        <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 space-y-2">
+          <div class="flex flex-wrap gap-1.5">${renderFacilityBadges(room.facilities)}</div>
+          <div class="text-xs text-slate-600 flex items-center justify-between">
+            <span>${st.currentBooking ? `Pengguna saat ini: <strong class="text-slate-900">${escapeHtml(st.currentBooking.booker_name)} (${escapeHtml(st.currentBooking.booker_role)})</strong>` : escapeHtml(st.nextAvailableText)}</span>
+          </div>
+        </div>
+
+        <!-- Drawer Tabs -->
+        <div class="px-5 pt-3 border-b border-slate-200 flex items-center gap-4 bg-white">
+          <button onclick="setDrawerTab('day')" class="pb-2.5 text-xs font-bold border-b-2 transition ${activeDrawerTab === 'day' ? 'border-indigo-600 text-indigo-700' : 'border-transparent text-slate-500 hover:text-slate-800'}">
+            Jadwal Hari Ini (${dayBookings.length})
+          </button>
+          <button onclick="setDrawerTab('week')" class="pb-2.5 text-xs font-bold border-b-2 transition ${activeDrawerTab === 'week' ? 'border-indigo-600 text-indigo-700' : 'border-transparent text-slate-500 hover:text-slate-800'}">
+            Minggu Ini (${weekBookings.length})
+          </button>
+          <button onclick="setDrawerTab('book')" class="pb-2.5 text-xs font-bold border-b-2 transition ${activeDrawerTab === 'book' ? 'border-indigo-600 text-indigo-700' : 'border-transparent text-slate-500 hover:text-slate-800'}">
+            Pesan Ruangan Ini
+          </button>
+        </div>
+
+        <!-- Drawer Body -->
+        <div class="flex-1 overflow-y-auto p-5">
+          ${
+            activeDrawerTab === 'day'
+              ? renderDrawerScheduleList(dayBookings, 'Belum ada reservasi untuk ruangan ini hari ini.')
+              : activeDrawerTab === 'week'
+              ? renderDrawerScheduleList(weekBookings, 'Belum ada reservasi minggu ini.')
+              : renderDrawerQuickBookForm(room)
+          }
+        </div>
+
+        <!-- Drawer Footer CTA -->
+        ${
+          activeDrawerTab !== 'book'
+            ? `<div class="p-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+                 <button onclick="setDrawerTab('book')" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+                   + Pesan Ruangan Ini
+                 </button>
+               </div>`
+            : ''
+        }
+      `;
+    }
+
+    function renderDrawerScheduleList(list, emptyMsg) {
+      if (list.length === 0) {
+        return `<div class="text-center py-12 px-4 rounded-2xl border-2 border-dashed border-slate-200 text-xs text-slate-500">${escapeHtml(emptyMsg)}</div>`;
+      }
+      return `
+        <div class="space-y-2.5">
+          ${list
+            .map((b) => {
+              const isTraining = b.activity_type === 'TRAINING';
+              return `
+                <div onclick="openDetailModal('${b.id}')" class="cursor-pointer p-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 bg-white shadow-2xs transition space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold ${isTraining ? 'text-emerald-700 bg-emerald-50' : 'text-indigo-700 bg-indigo-50'} px-2 py-0.5 rounded-md">
+                      ${b.activity_type === 'TRAINING' ? 'Training' : 'Meeting'} • ${formatDateIndo(b.date, false)}
+                    </span>
+                    <span class="text-xs font-mono font-bold text-slate-800">${b.start_time}–${b.end_time}</span>
+                  </div>
+                  <p class="text-xs font-bold text-slate-900">${escapeHtml(b.title)}</p>
+                  <div class="flex items-center justify-between text-[11px] text-slate-500">
+                    <span>${escapeHtml(b.booker_name)} • ${escapeHtml(b.booker_role)} (Tag: ${escapeHtml(b.attendee_tag)})</span>
+                    ${b.is_outside_hours ? '<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">Di Luar Jam Kerja</span>' : ''}
+                  </div>
+                </div>
+              `;
+            })
+            .join('')}
+        </div>
+      `;
+    }
+
+    function renderDrawerQuickBookForm(room) {
+      const isAdmin = activeUser && activeUser.role === 'Admin';
+      const today = getTodayStr();
+      const tagOptions = ATTENDEE_TAGS.map((tag) => {
+        const restricted = ADMIN_ONLY_TAGS.includes(tag) && !isAdmin;
+        return `<option value="${tag}" ${restricted ? 'disabled' : ''}>${tag}${restricted ? ' (Khusus Admin)' : ''}</option>`;
+      }).join('');
+
+      return `
+        <form onsubmit="handleDrawerQuickBook(event, '${room.id}')" class="space-y-3.5">
+          <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-100 text-[11px] text-indigo-900">
+            Memesan cepat sebagai <strong>${escapeHtml(activeUser ? activeUser.name : '-')}</strong> (${escapeHtml(activeUser ? activeUser.role : '-')}).
+            Butuh pemesanan <strong>Multi-hari</strong>?
+            <button type="button" onclick="openBookingModal({ roomId: '${room.id}' })" class="underline font-bold ml-1">Buka Form Lengkap</button>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal</label>
+            <input type="date" id="dq-date" value="${today}" required class="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Mulai (WIB)</label>
+              <input type="time" id="dq-start" value="10:00" required class="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Selesai (WIB)</label>
+              <input type="time" id="dq-end" value="11:00" required class="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Aktivitas</label>
+              <select id="dq-activity" class="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5">
+                <option value="MEETING">Meeting</option>
+                <option value="TRAINING" ${room.category === 'CLASSROOM' ? 'selected' : ''}>Training</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tag Peserta</label>
+              <select id="dq-tag" class="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5">${tagOptions}</select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Judul / Tujuan</label>
+            <input type="text" id="dq-title" required placeholder="Tujuan penggunaan ruangan..." class="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">PIN 4-Digit (Opsional)</label>
+            <input type="password" id="dq-pin" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" placeholder="••••" class="w-32 text-center tracking-widest text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+            Konfirmasi Pemesanan
+          </button>
+        </form>
+      `;
+    }
+
+    function handleDrawerQuickBook(e, roomId) {
+      e.preventDefault();
+      if (!activeUser) {
+        openLoginModal(false);
+        return;
+      }
+      const date = document.getElementById('dq-date').value;
+      const start = document.getElementById('dq-start').value;
+      const end = document.getElementById('dq-end').value;
+      const activity = document.getElementById('dq-activity').value;
+      const tag = document.getElementById('dq-tag').value;
+      const title = document.getElementById('dq-title').value.trim();
+      const pin = document.getElementById('dq-pin').value.trim();
+
+      if (timeToMinutes(end) <= timeToMinutes(start)) {
+        showToast('Jam selesai harus lebih lambat dari jam mulai (hari yang sama).', 'error');
+        return;
+      }
+      if (ADMIN_ONLY_TAGS.includes(tag) && activeUser.role !== 'Admin') {
+        showToast('Hanya Admin yang dapat menetapkan tag Management atau Guest.', 'error');
+        return;
+      }
+      const overlap = findOverlappingBooking(roomId, date, start, end);
+      if (overlap) {
+        showToast(`Slot bentrok dengan reservasi "${overlap.title}" (${overlap.start_time}–${overlap.end_time}).`, 'error');
+        return;
+      }
+
+      createReservationRecord({
+        roomId,
+        date,
+        startTime: start,
+        endTime: end,
+        activityType: activity,
+        attendeeTag: tag,
+        title,
+        pin,
+        groupId: null,
+      });
+
+      saveState();
+      showToast('Reservasi berhasil dibuat!', 'success');
+      activeDrawerTab = 'day';
+      renderAll();
+    }
+
+    /* =========================================================================
+       11. NAME-ONLY LOGIN FLOW (Section 6.1 — Exact Case-Sensitive)
+       ========================================================================= */
+    function openLoginModal(canDismiss = true) {
+      const modal = document.getElementById('login-modal');
+      const closeBtn = document.getElementById('login-close-btn');
+      closeBtn.classList.toggle('hidden', !canDismiss || !activeUser);
+
+      document.getElementById('login-name-input').value = '';
+      document.getElementById('login-suggestions').classList.add('hidden');
+      document.getElementById('login-match-status').classList.add('hidden');
+      document.getElementById('login-role-wrapper').classList.add('hidden');
+
+      // Render quick demo accounts
+      const demoBox = document.getElementById('quick-demo-users');
+      demoBox.innerHTML = appState.users
+        .slice(0, 6)
+        .map((u) => {
+          const hasUnread = appState.slot_requests.some((req) => req.recipient_id === u.id && req.response === 'PENDING' && !req.read_at);
+          return `
+            <button type="button" onclick="quickLoginUser('${u.id}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 text-slate-700 transition">
+              <span>${escapeHtml(u.name)}</span>
+              <span class="text-[10px] text-slate-400">(${escapeHtml(u.role)})</span>
+              ${hasUnread ? '<span class="w-2 h-2 rounded-full bg-amber-500" title="Ada permintaan slot baru!"></span>' : ''}
+            </button>
+          `;
+        })
+        .join('');
+
+      modal.classList.remove('hidden');
+      setTimeout(() => document.getElementById('login-name-input').focus(), 80);
+    }
+
+    function closeLoginModal() {
+      if (!activeUser) return;
+      document.getElementById('login-modal').classList.add('hidden');
+    }
+
+    function quickLoginUser(userId) {
+      const u = appState.users.find((x) => x.id === userId);
+      if (!u) return;
+      document.getElementById('login-modal').classList.add('hidden');
+      setActiveUser(u);
+      showToast(`Masuk sebagai ${u.name} (${u.role})`, 'success');
+    }
+
+    function onLoginNameInput(rawVal) {
+      const val = rawVal.trim();
+      const sugBox = document.getElementById('login-suggestions');
+      const statusBox = document.getElementById('login-match-status');
+      const roleWrap = document.getElementById('login-role-wrapper');
+
+      if (!val) {
+        sugBox.classList.add('hidden');
+        statusBox.classList.add('hidden');
+        roleWrap.classList.add('hidden');
+        return;
+      }
+
+      // Suggestions show partial matches to help user find their exact spelling
+      const suggestions = appState.users.filter((u) => u.name.toLowerCase().includes(val.toLowerCase()));
+      // Exact, case-sensitive match check (Section 6.1 rule 3)
+      const exactMatch = appState.users.find((u) => u.name === val);
+      const caseInsensitiveOnly = !exactMatch && appState.users.find((u) => u.name.toLowerCase() === val.toLowerCase());
+
+      if (suggestions.length > 0 && !exactMatch) {
+        sugBox.innerHTML = suggestions
+          .map(
+            (u) => `
+            <button type="button" onclick="selectLoginSuggestion('${escapeHtml(u.name)}')" class="w-full px-3.5 py-2 text-left hover:bg-indigo-50 flex items-center justify-between text-xs">
+              <span class="font-semibold text-slate-800">${escapeHtml(u.name)}</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${escapeHtml(u.role)}</span>
+            </button>`
+          )
+          .join('');
+        sugBox.classList.remove('hidden');
+      } else {
+        sugBox.classList.add('hidden');
+      }
+
+      statusBox.classList.remove('hidden');
+      if (exactMatch) {
+        statusBox.className = 'text-xs rounded-xl p-3 bg-emerald-50 border border-emerald-200 text-emerald-800';
+        statusBox.innerHTML = `Pengguna ditemukan (cocok persis): <strong>${escapeHtml(exactMatch.name)}</strong> • Role: <strong>${escapeHtml(exactMatch.role)}</strong>.`;
+        roleWrap.classList.add('hidden');
+      } else if (caseInsensitiveOnly) {
+        statusBox.className = 'text-xs rounded-xl p-3 bg-amber-50 border border-amber-200 text-amber-900';
+        statusBox.innerHTML = `<strong>Perhatian huruf besar/kecil:</strong> "${escapeHtml(val)}" berbeda dari "${escapeHtml(caseInsensitiveOnly.name)}". Melanjutkan akan membuat pengguna baru, atau pilih saran di atas.`;
+        roleWrap.classList.remove('hidden');
+      } else {
+        statusBox.className = 'text-xs rounded-xl p-3 bg-indigo-50 border border-indigo-200 text-indigo-800';
+        statusBox.innerHTML = `Nama baru terdeteksi. Silakan pilih <strong>Role</strong> Anda di bawah untuk membuat profil satu kali.`;
+        roleWrap.classList.remove('hidden');
+      }
+    }
+
+    function selectLoginSuggestion(name) {
+      const input = document.getElementById('login-name-input');
+      input.value = name;
+      onLoginNameInput(name);
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('login-name-input').value.trim();
+      if (!name) return;
+
+      // Exact case-sensitive check
+      let user = appState.users.find((u) => u.name === name);
+      if (!user) {
+        const role = document.getElementById('login-role-select').value;
+        user = {
+          id: uid('u'),
+          name,
+          role,
+          created_at: new Date().toISOString(),
+        };
+        appState.users.push(user);
+        saveState();
+        showToast(`Pengguna baru "${name}" (${role}) berhasil dibuat!`, 'success');
+      } else {
+        showToast(`Selamat datang kembali, ${user.name}!`, 'success');
+      }
+
+      document.getElementById('login-modal').classList.add('hidden');
+      setActiveUser(user);
+    }
+
+    /* =========================================================================
+       12. CREATE / EDIT BOOKING MODAL (Section 6.2, 6.3, 6.5)
+       ========================================================================= */
+    function openBookingModal(prefill = {}) {
+      if (!activeUser) {
+        openLoginModal(false);
+        return;
+      }
+
+      const isEdit = Boolean(prefill.editId);
+      const existing = isEdit ? appState.reservations.find((r) => r.id === prefill.editId) : null;
+
+      document.getElementById('booking-modal-title').textContent = isEdit ? 'Ubah Reservasi' : 'Pesan Ruangan';
+      document.getElementById('bm-submit-btn').textContent = isEdit ? 'Simpan Perubahan' : 'Konfirmasi Reservasi';
+      document.getElementById('bm-edit-id').value = isEdit ? existing.id : '';
+      document.getElementById('bm-booker-display').textContent = `${activeUser.name} • ${activeUser.role}`;
+
+      // Populate rooms
+      const roomSelect = document.getElementById('bm-room');
+      const activeRooms = appState.rooms.filter((r) => r.is_active || (existing && r.id === existing.room_id));
+      roomSelect.innerHTML = activeRooms
+        .map((r) => `<option value="${r.id}">${escapeHtml(r.name)} (${r.capacity_ideal}–${r.capacity_max} org)</option>`)
+        .join('');
+      roomSelect.value = existing ? existing.room_id : prefill.roomId || activeRooms[0]?.id || '';
+
+      // Dates
+      const dateInput = document.getElementById('bm-date');
+      dateInput.value = existing ? existing.date : prefill.date || timelineDate || getTodayStr();
+
+      // Multi-day only available on Create (not single-record edit)
+      const mdWrap = document.getElementById('bm-multiday-wrapper');
+      const mdToggle = document.getElementById('bm-multiday-toggle');
+      const mdEnd = document.getElementById('bm-end-date');
+      const mdNote = document.getElementById('bm-multiday-note');
+      mdWrap.classList.toggle('hidden', isEdit);
+      mdToggle.checked = false;
+      mdEnd.disabled = true;
+      mdEnd.value = addDays(dateInput.value, 1);
+      mdNote.classList.add('hidden');
+
+      // Times
+      document.getElementById('bm-start').value = existing ? existing.start_time : prefill.startTime || '09:00';
+      document.getElementById('bm-end').value = existing ? existing.end_time : prefill.endTime || '10:00';
+
+      // Activity Type
+      const selectedRoom = getRoomById(roomSelect.value);
+      const defaultAct = existing ? existing.activity_type : selectedRoom && selectedRoom.category === 'CLASSROOM' ? 'TRAINING' : 'MEETING';
+      document.querySelectorAll('input[name="bm-activity"]').forEach((radio) => {
+        radio.checked = radio.value === defaultAct;
+      });
+
+      // Attendee Tags (Management & Guest: Admin only!)
+      const isAdmin = activeUser.role === 'Admin';
+      const tagSelect = document.getElementById('bm-attendee-tag');
+      tagSelect.innerHTML = ATTENDEE_TAGS.map((tag) => {
+        const disabled = ADMIN_ONLY_TAGS.includes(tag) && !isAdmin;
+        return `<option value="${tag}" ${disabled ? 'disabled' : ''}>${tag}${disabled ? ' (Khusus Admin)' : ''}</option>`;
+      }).join('');
+      const defaultTag = existing ? existing.attendee_tag : isAdmin ? 'Admin' : activeUser.role;
+      tagSelect.value = ATTENDEE_TAGS.includes(defaultTag) && (!ADMIN_ONLY_TAGS.includes(defaultTag) || isAdmin) ? defaultTag : 'PIC';
+
+      document.getElementById('bm-tag-hint').textContent = isAdmin
+        ? 'Sebagai Admin, Anda dapat menugaskan tag Management atau Guest.'
+        : 'Tag Management & Guest hanya dapat ditetapkan oleh Admin.';
+
+      // Title & PIN
+      document.getElementById('bm-title').value = existing ? existing.title : '';
+      document.getElementById('bm-pin').value = '';
+      document.getElementById('bm-pin-wrapper').classList.toggle('hidden', isEdit);
+
+      document.getElementById('booking-modal').classList.remove('hidden');
+      evaluateBookingFormLive();
+    }
+
+    function closeBookingModal() {
+      document.getElementById('booking-modal').classList.add('hidden');
+    }
+
+    function toggleMultidayInput() {
+      const checked = document.getElementById('bm-multiday-toggle').checked;
+      const endInput = document.getElementById('bm-end-date');
+      const startDate = document.getElementById('bm-date').value;
+      endInput.disabled = !checked;
+      endInput.classList.toggle('bg-slate-100', !checked);
+      endInput.classList.toggle('text-slate-400', !checked);
+      endInput.classList.toggle('bg-slate-50', checked);
+      endInput.classList.toggle('text-slate-800', checked);
+      if (checked && (!endInput.value || endInput.value < startDate)) {
+        endInput.value = addDays(startDate, 1);
+      }
+      document.getElementById('bm-multiday-note').classList.toggle('hidden', !checked);
+      evaluateBookingFormLive();
+    }
+
+    function getTargetDatesFromForm() {
+      const startDate = document.getElementById('bm-date').value;
+      const isEdit = Boolean(document.getElementById('bm-edit-id').value);
+      const isMulti = !isEdit && document.getElementById('bm-multiday-toggle').checked;
+      if (!isMulti) return [startDate];
+
+      const endDate = document.getElementById('bm-end-date').value;
+      if (!endDate || endDate < startDate) return [startDate];
+
+      const dates = [];
+      let cur = startDate;
+      let guard = 0;
+      while (cur <= endDate && guard < 31) {
+        dates.push(cur);
+        cur = addDays(cur, 1);
+        guard++;
+      }
+      return dates;
+    }
+
+    function evaluateBookingFormLive() {
+      const roomId = document.getElementById('bm-room').value;
+      const start = document.getElementById('bm-start').value;
+      const end = document.getElementById('bm-end').value;
+      const editId = document.getElementById('bm-edit-id').value || null;
+      const dates = getTargetDatesFromForm();
+
+      const outsideAlert = document.getElementById('bm-outside-hours-alert');
+      const overlapAlert = document.getElementById('bm-overlap-alert');
+      const overlapText = document.getElementById('bm-overlap-text');
+      const submitBtn = document.getElementById('bm-submit-btn');
+
+      if (!start || !end || dates.length === 0) return;
+
+      // Same-day validation
+      if (timeToMinutes(end) <= timeToMinutes(start)) {
+        overlapAlert.classList.remove('hidden');
+        overlapText.textContent = 'Jam selesai harus lebih besar dari jam mulai di hari yang sama (reservasi lintas malam tidak diperbolehkan).';
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        return;
+      }
+
+      // Outside working hours check
+      const anyOutside = dates.some((d) => checkOutsideWorkingHours(d, start, end));
+      outsideAlert.classList.toggle('hidden', !anyOutside);
+
+      // Overlap check across all target dates
+      let conflict = null;
+      for (const d of dates) {
+        const found = findOverlappingBooking(roomId, d, start, end, editId);
+        if (found) {
+          conflict = found;
+          break;
+        }
+      }
+
+      if (conflict) {
+        overlapAlert.classList.remove('hidden');
+        overlapText.innerHTML = `Slot bentrok pada <strong>${formatDateIndo(conflict.date, false)}</strong> (${conflict.start_time}–${conflict.end_time}) dengan <strong>${escapeHtml(conflict.title)}</strong> oleh ${escapeHtml(conflict.booker_name)}.`;
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        overlapAlert.classList.add('hidden');
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+    }
+
+    function createReservationRecord({ roomId, date, startTime, endTime, activityType, attendeeTag, title, pin, groupId }) {
+      const nowIso = new Date().toISOString();
+      const rec = {
+        id: uid('res'),
+        group_id: groupId,
+        room_id: roomId,
+        booker_id: activeUser.id,
+        booker_name: activeUser.name,
+        booker_role: activeUser.role,
+        attendee_tag: attendeeTag,
+        assigned_by_admin_id: ADMIN_ONLY_TAGS.includes(attendeeTag) && activeUser.role === 'Admin' ? activeUser.id : null,
+        activity_type: activityType,
+        title,
+        date,
+        start_time: startTime,
+        end_time: endTime,
+        is_outside_hours: checkOutsideWorkingHours(date, startTime, endTime),
+        edit_pin_hash: pin ? hashPin(pin) : null,
+        status: 'ACTIVE',
+        cancelled_by: null,
+        created_at: nowIso,
+        updated_at: nowIso,
+      };
+      appState.reservations.push(rec);
+      const room = getRoomById(roomId);
+      logHistory(rec.id, 'CREATED', null, {
+        room: room ? room.name : roomId,
+        date,
+        time: `${startTime}–${endTime}`,
+        activity: activityType,
+        attendee_tag: attendeeTag,
+        title,
+      });
+      return rec;
+    }
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      if (!activeUser) return;
+
+      const editId = document.getElementById('bm-edit-id').value;
+      const roomId = document.getElementById('bm-room').value;
+      const startTime = document.getElementById('bm-start').value;
+      const endTime = document.getElementById('bm-end').value;
+      const activityType = document.querySelector('input[name="bm-activity"]:checked').value;
+      const attendeeTag = document.getElementById('bm-attendee-tag').value;
+      const title = document.getElementById('bm-title').value.trim();
+      const pin = document.getElementById('bm-pin').value.trim();
+
+      if (timeToMinutes(endTime) <= timeToMinutes(startTime)) {
+        showToast('Jam selesai harus lebih besar dari jam mulai pada hari yang sama.', 'error');
+        return;
+      }
+      if (ADMIN_ONLY_TAGS.includes(attendeeTag) && activeUser.role !== 'Admin') {
+        showToast('Hanya Admin yang dapat menggunakan tag Management atau Guest.', 'error');
+        return;
+      }
+
+      if (editId) {
+        const res = appState.reservations.find((r) => r.id === editId);
+        if (!res) return;
+        const date = document.getElementById('bm-date').value;
+        const conflict = findOverlappingBooking(roomId, date, startTime, endTime, editId);
+        if (conflict) {
+          showToast('Jadwal bentrok dengan reservasi aktif lain!', 'error');
+          return;
+        }
+        const oldSnap = {
+          room: getRoomById(res.room_id)?.name,
+          date: res.date,
+          time: `${res.start_time}–${res.end_time}`,
+          title: res.title,
+          attendee_tag: res.attendee_tag,
+        };
+        res.room_id = roomId;
+        res.date = date;
+        res.start_time = startTime;
+        res.end_time = endTime;
+        res.activity_type = activityType;
+        res.attendee_tag = attendeeTag;
+        res.assigned_by_admin_id = ADMIN_ONLY_TAGS.includes(attendeeTag) && activeUser.role === 'Admin' ? activeUser.id : res.assigned_by_admin_id;
+        res.title = title;
+        res.is_outside_hours = checkOutsideWorkingHours(date, startTime, endTime);
+        res.updated_at = new Date().toISOString();
+
+        logHistory(res.id, 'EDITED', oldSnap, {
+          room: getRoomById(roomId)?.name,
+          date,
+          time: `${startTime}–${endTime}`,
+          title,
+          attendee_tag: attendeeTag,
+        });
+
+        saveState();
+        closeBookingModal();
+        showToast('Perubahan reservasi berhasil disimpan.', 'success');
+        renderAll();
+        return;
+      }
+
+      // Create (single or multi-day)
+      const dates = getTargetDatesFromForm();
+      if (dates.length > 14) {
+        showToast('Maksimal 14 hari berturut-turut untuk sekali pemesanan multi-hari.', 'warning');
+        return;
+      }
+
+      for (const d of dates) {
+        const conflict = findOverlappingBooking(roomId, d, startTime, endTime);
+        if (conflict) {
+          showToast(`Gagal: Jadwal bentrok pada ${formatDateIndo(d, false)} (${conflict.start_time}–${conflict.end_time}).`, 'error');
+          return;
+        }
+      }
+
+      const groupId = dates.length > 1 ? uid('grp') : null;
+      dates.forEach((d) => {
+        createReservationRecord({
+          roomId,
+          date: d,
+          startTime,
+          endTime,
+          activityType,
+          attendeeTag,
+          title,
+          pin,
+          groupId,
+        });
+      });
+
+      saveState();
+      closeBookingModal();
+      timelineDate = dates[0];
+      showToast(
+        dates.length > 1
+          ? `Reservasi multi-hari (${dates.length} hari) berhasil dibuat!`
+          : 'Reservasi berhasil diterbitkan!',
+        'success'
+      );
+      renderAll();
+    }
+
+    /* =========================================================================
+       13. BOOKING DETAILS, PIN CHECK, CANCEL & SLOT REQUESTS (Sections 6 & 7)
+       ========================================================================= */
+    function openDetailModal(resId) {
+      const res = appState.reservations.find((r) => r.id === resId);
+      if (!res) return;
+      const room = getRoomById(res.room_id);
+      const building = room ? getBuildingById(room.building_id) : null;
+      const computedStatus = getComputedStatus(res);
+      const isOwner = activeUser && activeUser.id === res.booker_id;
+      const isAdmin = activeUser && activeUser.role === 'Admin';
+      const canModify = computedStatus === 'ACTIVE' && (isOwner || isAdmin || !res.edit_pin_hash);
+      const groupCount = res.group_id
+        ? appState.reservations.filter((r) => r.group_id === res.group_id && r.status === 'ACTIVE').length
+        : 0;
+
+      // Check if active user already sent a PENDING request for this reservation
+      const alreadyRequested =
+        activeUser &&
+        appState.slot_requests.some(
+          (req) => req.reservation_id === res.id && req.requester_id === activeUser.id && req.response === 'PENDING'
+        );
+
+      const card = document.getElementById('detail-modal-card');
+      const headerGrad =
+        res.activity_type === 'TRAINING'
+          ? 'from-emerald-600 to-teal-700'
+          : 'from-indigo-600 to-blue-700';
+
+      card.innerHTML = `
+        <div class="p-5 bg-gradient-to-r ${headerGrad} text-white">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-bold uppercase">${res.activity_type === 'TRAINING' ? 'Training' : 'Meeting'}</span>
+              <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-bold">${getStatusLabelIndo(computedStatus)}</span>
+              ${res.is_outside_hours ? '<span class="px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[10px] font-extrabold">Di Luar Jam Kerja</span>' : ''}
+              ${res.group_id ? `<span class="px-2 py-0.5 rounded-full bg-white/25 text-[10px] font-bold">Multi-hari (${groupCount} hari aktif)</span>` : ''}
+            </div>
+            <button onclick="closeDetailModal()" class="p-1 rounded-lg hover:bg-white/15 text-white/80 hover:text-white">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <h3 class="text-lg font-bold mt-2.5 leading-snug">${escapeHtml(res.title)}</h3>
+          <p class="text-xs text-white/90 mt-1">${escapeHtml(room ? room.name : '-')} • ${escapeHtml(building ? building.name : '')}</p>
+        </div>
+
+        <div class="p-5 space-y-4">
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+              <span class="block text-[10px] font-bold uppercase text-slate-400">Tanggal</span>
+              <span class="font-bold text-slate-800 mt-0.5 block">${formatDateIndo(res.date, true)}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+              <span class="block text-[10px] font-bold uppercase text-slate-400">Waktu (WIB)</span>
+              <span class="font-bold text-slate-800 mt-0.5 block font-mono">${res.start_time} – ${res.end_time}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+              <span class="block text-[10px] font-bold uppercase text-slate-400">Dipesan Oleh</span>
+              <span class="font-bold text-slate-800 mt-0.5 block">${escapeHtml(res.booker_name)}</span>
+              <span class="text-[11px] text-slate-500">Role: ${escapeHtml(res.booker_role)}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+              <span class="block text-[10px] font-bold uppercase text-slate-400">Tag Peserta</span>
+              <span class="inline-flex mt-1 px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-bold text-[11px]">${escapeHtml(res.attendee_tag)}</span>
+              ${res.edit_pin_hash ? '<span class="block text-[10px] text-slate-500 mt-1">🔒 Dilindungi PIN 4-digit</span>' : ''}
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <!-- Request This Slot (Visible when someone else holds an ACTIVE booking) -->
+            <div>
+              ${
+                computedStatus === 'ACTIVE' && activeUser && !isOwner
+                  ? alreadyRequested
+                    ? `<span class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">⏳ Permintaan Slot Terkirim</span>`
+                    : `<button onclick="sendSlotRequest('${res.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-xs transition">
+                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                         Minta Slot Ini
+                       </button>`
+                  : ''
+              }
+            </div>
+
+            <!-- Edit & Cancel Controls -->
+            <div class="flex items-center gap-2 ml-auto">
+              ${
+                computedStatus === 'ACTIVE' && (isOwner || isAdmin)
+                  ? `
+                    <button onclick="initiateProtectedAction('${res.id}', 'edit')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                      Ubah
+                    </button>
+                    <button onclick="initiateProtectedAction('${res.id}', 'cancel')" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
+                      Batalkan
+                    </button>
+                  `
+                  : canModify
+                  ? `<span class="text-[11px] text-slate-400">Hanya pemesan atau Admin yang dapat mengubah.</span>`
+                  : ''
+              }
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+    }
+
+    /**
+     * Handles PIN verification (if set and user is not Admin) & Multi-day Cancel choice
+     */
+    function initiateProtectedAction(resId, actionType) {
+      const res = appState.reservations.find((r) => r.id === resId);
+      if (!res) return;
+      const isAdmin = activeUser && activeUser.role === 'Admin';
+      const needsPin = Boolean(res.edit_pin_hash) && !isAdmin;
+      const groupMembers = res.group_id
+        ? appState.reservations.filter((r) => r.group_id === res.group_id && r.status === 'ACTIVE')
+        : [];
+
+      if (actionType === 'edit' && !needsPin) {
+        closeDetailModal();
+        openBookingModal({ editId: res.id });
+        return;
+      }
+
+      const modal = document.getElementById('action-confirm-modal');
+      const box = document.getElementById('action-confirm-content');
+
+      box.innerHTML = `
+        <div class="p-5 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900">${actionType === 'edit' ? 'Verifikasi PIN untuk Mengubah' : 'Konfirmasi Pembatalan Reservasi'}</h3>
+          <button onclick="closeActionConfirmModal()" class="p-1 rounded-lg hover:bg-slate-200 text-slate-500">&times;</button>
+        </div>
+        <div class="p-5 space-y-4 text-xs text-slate-600">
+          <p>Reservasi: <strong class="text-slate-900">${escapeHtml(res.title)}</strong> (${formatDateIndo(res.date, false)}, ${res.start_time}–${res.end_time})</p>
+          ${
+            needsPin
+              ? `<div>
+                   <label class="block text-xs font-bold text-slate-700 mb-1">Masukkan PIN 4-Digit Pemesanan</label>
+                   <input type="password" id="confirm-pin-input" maxlength="4" inputmode="numeric" placeholder="••••" class="w-36 text-center tracking-[0.4em] font-bold text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                   <p class="text-[10px] text-slate-400 mt-1">(Catatan untuk demo data awal Budi: PIN adalah <code>1234</code>)</p>
+                 </div>`
+              : ''
+          }
+          ${
+            actionType === 'cancel' && groupMembers.length > 1
+              ? `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 space-y-2">
+                   <p class="font-bold">Bagian dari Reservasi Multi-hari (${groupMembers.length} hari aktif)</p>
+                   <p>Pilih apakah Anda ingin membatalkan hari ini saja atau seluruh grup multi-hari:</p>
+                 </div>`
+              : ''
+          }
+          <div class="flex flex-wrap justify-end gap-2 pt-2 border-t border-slate-100">
+            <button type="button" onclick="closeActionConfirmModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">Tutup</button>
+            ${
+              actionType === 'edit'
+                ? `<button type="button" onclick="executeProtectedAction('${res.id}', 'edit', false)" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold">Lanjut Ubah</button>`
+                : groupMembers.length > 1
+                ? `<button type="button" onclick="executeProtectedAction('${res.id}', 'cancel', false)" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold">Batalkan Hari Ini Saja</button>
+                   <button type="button" onclick="executeProtectedAction('${res.id}', 'cancel', true)" class="px-3.5 py-2 rounded-xl bg-rose-800 hover:bg-rose-900 text-white font-bold">Batalkan Seluruh Grup (${groupMembers.length})</button>`
+                : `<button type="button" onclick="executeProtectedAction('${res.id}', 'cancel', false)" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold">Ya, Batalkan</button>`
+            }
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      const pinInput = document.getElementById('confirm-pin-input');
+      if (pinInput) setTimeout(() => pinInput.focus(), 80);
+    }
+
+    function closeActionConfirmModal() {
+      document.getElementById('action-confirm-modal').classList.add('hidden');
+    }
+
+    function executeProtectedAction(resId, actionType, cancelWholeGroup) {
+      const res = appState.reservations.find((r) => r.id === resId);
+      if (!res) return;
+      const isAdmin = activeUser && activeUser.role === 'Admin';
+      const needsPin = Boolean(res.edit_pin_hash) && !isAdmin;
+
+      if (needsPin) {
+        const entered = document.getElementById('confirm-pin-input').value.trim();
+        if (hashPin(entered) !== res.edit_pin_hash) {
+          showToast('PIN salah! Aksi ditolak.', 'error');
+          return;
+        }
+      }
+
+      closeActionConfirmModal();
+      closeDetailModal();
+
+      if (actionType === 'edit') {
+        openBookingModal({ editId: res.id });
+        return;
+      }
+
+      // Cancel logic
+      const targets = cancelWholeGroup && res.group_id
+        ? appState.reservations.filter((r) => r.group_id === res.group_id && r.status === 'ACTIVE')
+        : [res];
+
+      targets.forEach((item) => {
+        item.status = 'CANCELLED';
+        item.cancelled_by = activeUser.name;
+        item.updated_at = new Date().toISOString();
+        logHistory(item.id, 'CANCELLED', { status: 'ACTIVE' }, { status: 'CANCELLED', cancelled_by: activeUser.name });
+      });
+
+      saveState();
+      showToast(
+        targets.length > 1
+          ? `${targets.length} hari reservasi dalam grup berhasil dibatalkan.`
+          : 'Reservasi berhasil dibatalkan.',
+        'success'
+      );
+      renderAll();
+    }
+
+    /* =========================================================================
+       14. SLOT REQUESTS, LOGIN POP-UP & RIGHT-SIDE MESSAGE LOG (Section 7)
+       ========================================================================= */
+    function sendSlotRequest(resId) {
+      if (!activeUser) return;
+      const res = appState.reservations.find((r) => r.id === resId);
+      if (!res) return;
+
+      const req = {
+        id: uid('req'),
+        reservation_id: res.id,
+        requester_id: activeUser.id,
+        requester_name: activeUser.name,
+        requester_role: activeUser.role,
+        recipient_id: res.booker_id,
+        recipient_name: res.booker_name,
+        recipient_role: res.booker_role,
+        room_id: res.room_id,
+        date: res.date,
+        start_time: res.start_time,
+        end_time: res.end_time,
+        response: 'PENDING',
+        created_at: new Date().toISOString(),
+        read_at: null,
+        responded_at: null,
+      };
+
+      appState.slot_requests.unshift(req);
+      logHistory(res.id, 'REQUESTED', null, { requester: activeUser.name, recipient: res.booker_name });
+      saveState();
+      closeDetailModal();
+      showToast(`Permintaan slot dikirim ke ${res.booker_name}. Mereka akan melihat pop-up saat masuk.`, 'success');
+      if (!msgLogOpen) toggleMessageLog(true);
+      renderAll();
+    }
+
+    function checkUnreadRequestsPopup() {
+      if (!activeUser) return;
+      const unread = appState.slot_requests.filter(
+        (req) => req.recipient_id === activeUser.id && req.response === 'PENDING' && !req.read_at
+      );
+      if (unread.length === 0) return;
+      renderRequestPopup(unread);
+      document.getElementById('request-popup-modal').classList.remove('hidden');
+    }
+
+    function renderRequestPopup(requests) {
+      const list = document.getElementById('request-popup-list');
+      if (requests.length === 0) {
+        closeRequestPopup();
+        return;
+      }
+
+      list.innerHTML = requests
+        .map((req) => {
+          const room = getRoomById(req.room_id);
+          return `
+            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <p class="text-xs font-bold text-slate-900">${escapeHtml(req.requester_name)} <span class="font-semibold text-indigo-600">(${escapeHtml(req.requester_role)})</span></p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Meminta slot ruangan Anda:</p>
+                </div>
+                <span class="text-[10px] text-slate-400">${formatDateTimeIndo(req.created_at)}</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200/70 text-xs space-y-0.5">
+                <p class="font-bold text-slate-800">${escapeHtml(room ? room.name : '-')}</p>
+                <p class="text-slate-600">${formatDateIndo(req.date, true)} • <span class="font-mono font-semibold">${req.start_time}–${req.end_time} WIB</span></p>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="respondToSlotRequest('${req.id}', 'KEPT', true)" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+                  Pertahankan Reservasi Saya
+                </button>
+                <button onclick="respondToSlotRequest('${req.id}', 'CANCELLED', true)" class="py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
+                  Batalkan Reservasi Saya
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function closeRequestPopup() {
+      if (activeUser) {
+        const nowIso = new Date().toISOString();
+        appState.slot_requests.forEach((req) => {
+          if (req.recipient_id === activeUser.id && !req.read_at) {
+            req.read_at = nowIso;
+          }
+        });
+        saveState();
+      }
+      document.getElementById('request-popup-modal').classList.add('hidden');
+      renderAll();
+    }
+
+    /**
+     * Section 7.1 Rules 5–7:
+     * - "Keep my booking" -> KEPT, notifies User B in Message Log.
+     * - "Cancel my booking" -> CANCELLED, frees slot (does NOT auto-book for User B), notifies User B.
+     */
+    function respondToSlotRequest(reqId, decision, fromPopup = false) {
+      const req = appState.slot_requests.find((r) => r.id === reqId);
+      if (!req || req.response !== 'PENDING') return;
+
+      const nowIso = new Date().toISOString();
+      req.response = decision;
+      req.read_at = req.read_at || nowIso;
+      req.responded_at = nowIso;
+
+      if (decision === 'CANCELLED') {
+        const res = appState.reservations.find((r) => r.id === req.reservation_id);
+        if (res && res.status === 'ACTIVE') {
+          res.status = 'CANCELLED';
+          res.cancelled_by = activeUser ? activeUser.name : req.recipient_name;
+          res.updated_at = nowIso;
+          logHistory(res.id, 'CANCELLED', { status: 'ACTIVE' }, { status: 'CANCELLED', reason: `Dibatalkan atas permintaan ${req.requester_name}` });
+        }
+        showToast(`Reservasi Anda dibatalkan. Slot kini bebas agar ${req.requester_name} dapat memesannya secara manual.`, 'success');
+      } else {
+        showToast(`Reservasi Anda dipertahankan. Jawaban dikirim ke ${req.requester_name}.`, 'info');
+      }
+
+      logHistory(req.reservation_id, 'RESPONDED', { response: 'PENDING' }, { response: decision, by: activeUser?.name });
+      saveState();
+
+      if (fromPopup) {
+        const remaining = appState.slot_requests.filter(
+          (r) => r.recipient_id === activeUser.id && r.response === 'PENDING' && !r.read_at
+        );
+        renderRequestPopup(remaining);
+      }
+      renderAll();
+    }
+
+    function toggleMessageLog(forceState = null) {
+      msgLogOpen = forceState !== null ? forceState : !msgLogOpen;
+      const panel = document.getElementById('message-log-panel');
+      panel.classList.toggle('hidden', !msgLogOpen);
+      if (msgLogOpen) renderMessageLog();
+    }
+
+    function setMsgFilter(f) {
+      msgLogFilter = f;
+      renderMessageLog();
+    }
+
+    function updateUnreadBadge() {
+      const badge = document.getElementById('msg-unread-badge');
+      if (!activeUser) {
+        badge.classList.add('hidden');
+        return;
+      }
+      const pendingForMe = appState.slot_requests.filter(
+        (req) => req.recipient_id === activeUser.id && req.response === 'PENDING'
+      ).length;
+      if (pendingForMe > 0) {
+        badge.textContent = pendingForMe;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function renderMessageLog() {
+      const btnMine = document.getElementById('msg-filter-mine');
+      const btnAll = document.getElementById('msg-filter-all');
+      btnMine.className =
+        msgLogFilter === 'mine'
+          ? 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-600 text-white'
+          : 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200';
+      btnAll.className =
+        msgLogFilter === 'all'
+          ? 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-600 text-white'
+          : 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200';
+
+      const listEl = document.getElementById('message-log-list');
+      const sorted = [...appState.slot_requests].sort((a, b) => b.created_at.localeCompare(a.created_at));
+      const filtered =
+        msgLogFilter === 'mine' && activeUser
+          ? sorted.filter((r) => r.requester_id === activeUser.id || r.recipient_id === activeUser.id)
+          : sorted;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-10 px-4 text-xs text-slate-400">
+            Belum ada permintaan slot atau pesan masuk.
+          </div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map((req) => {
+          const room = getRoomById(req.room_id);
+          const isRecipient = activeUser && req.recipient_id === activeUser.id;
+          const isRequester = activeUser && req.requester_id === activeUser.id;
+
+          let statusPill = '';
+          if (req.response === 'PENDING') {
+            statusPill = '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Menunggu Jawaban</span>';
+          } else if (req.response === 'KEPT') {
+            statusPill = '<span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold">Dipertahankan</span>';
+          } else {
+            statusPill = '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Slot Dibebaskan</span>';
+          }
+
+          return `
+            <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-2xs space-y-2 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                ${statusPill}
+                <span class="text-[10px] text-slate-400">${formatDateTimeIndo(req.responded_at || req.created_at)}</span>
+              </div>
+              <p class="text-[11px] text-slate-700 leading-relaxed">
+                <strong>${escapeHtml(req.requester_name)}</strong> (${escapeHtml(req.requester_role)}) meminta slot milik <strong>${escapeHtml(req.recipient_name)}</strong>.
+              </p>
+              <div class="p-2 rounded-lg bg-slate-50 border border-slate-100 text-[11px]">
+                <p class="font-bold text-slate-800">${escapeHtml(room ? room.name : '-')}</p>
+                <p class="text-slate-500">${formatDateIndo(req.date, false)} • ${req.start_time}–${req.end_time} WIB</p>
+              </div>
+              ${
+                req.response === 'PENDING' && isRecipient
+                  ? `<div class="grid grid-cols-2 gap-1.5 pt-1">
+                       <button onclick="respondToSlotRequest('${req.id}', 'KEPT', false)" class="py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold">Pertahankan</button>
+                       <button onclick="respondToSlotRequest('${req.id}', 'CANCELLED', false)" class="py-1.5 px-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold">Batalkan Slot</button>
+                     </div>`
+                  : ''
+              }
+              ${
+                req.response === 'CANCELLED' && isRequester
+                  ? `<div class="pt-1 flex items-center justify-between gap-2 bg-emerald-50 border border-emerald-200 rounded-lg p-2">
+                       <span class="text-[10px] text-emerald-800 font-medium">Slot sudah bebas! Pesan manual sekarang.</span>
+                       <button onclick="openBookingModal({ roomId: '${req.room_id}', date: '${req.date}', startTime: '${req.start_time}', endTime: '${req.end_time}' })" class="shrink-0 px-2 py-1 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold">Pesan</button>
+                     </div>`
+                  : ''
+              }
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    /* =========================================================================
+       15. RESERVATION LOG, CHANGE HISTORY & CSV/EXCEL EXPORT (Section 8)
+       ========================================================================= */
+    function setLogSubTab(tab) {
+      logSubTab = tab;
+      renderReservationLog();
+    }
+
+    function populateLogRoomDropdown() {
+      const sel = document.getElementById('log-filter-room');
+      const prev = sel.value;
+      sel.innerHTML =
+        '<option value="">Semua Ruangan</option>' +
+        appState.rooms.map((r) => `<option value="${r.id}">${escapeHtml(r.name)}</option>`).join('');
+      sel.value = prev;
+    }
+
+    function resetLogFilters() {
+      document.getElementById('log-filter-from').value = '';
+      document.getElementById('log-filter-to').value = '';
+      document.getElementById('log-filter-building').value = '';
+      document.getElementById('log-filter-room').value = '';
+      document.getElementById('log-filter-role').value = '';
+      document.getElementById('log-filter-name').value = '';
+      renderReservationLog();
+    }
+
+    function getFilteredLogReservations() {
+      const from = document.getElementById('log-filter-from').value;
+      const to = document.getElementById('log-filter-to').value;
+      const bId = document.getElementById('log-filter-building').value;
+      const rId = document.getElementById('log-filter-room').value;
+      const role = document.getElementById('log-filter-role').value;
+      const nameQ = document.getElementById('log-filter-name').value.trim().toLowerCase();
+
+      return [...appState.reservations]
+        .filter((res) => {
+          const room = getRoomById(res.room_id);
+          if (from && res.date < from) return false;
+          if (to && res.date > to) return false;
+          if (bId && (!room || room.building_id !== bId)) return false;
+          if (rId && res.room_id !== rId) return false;
+          if (role && res.booker_role !== role) return false;
+          if (nameQ && !res.booker_name.toLowerCase().includes(nameQ)) return false;
+          return true;
+        })
+        .sort((a, b) => (b.date === a.date ? b.start_time.localeCompare(a.start_time) : b.date.localeCompare(a.date)));
+    }
+
+    function renderReservationLog() {
+      const btnRes = document.getElementById('log-tab-reservations');
+      const btnHist = document.getElementById('log-tab-history');
+      btnRes.className =
+        logSubTab === 'reservations'
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-xs'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900';
+      btnHist.className =
+        logSubTab === 'history'
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-xs'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900';
+
+      document.getElementById('log-filter-bar').classList.toggle('hidden', logSubTab !== 'reservations');
+
+      const container = document.getElementById('log-table-container');
+
+      if (logSubTab === 'history') {
+        renderChangeHistoryTable(container);
+        return;
+      }
+
+      const rows = getFilteredLogReservations();
+      if (rows.length === 0) {
+        container.innerHTML = `<div class="p-10 text-center text-xs text-slate-500">Tidak ada data reservasi yang cocok dengan filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <table class="w-full text-left border-collapse min-w-[1150px]">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <th class="px-3.5 py-3">Tanggal</th>
+              <th class="px-3.5 py-3">Waktu</th>
+              <th class="px-3.5 py-3">Gedung</th>
+              <th class="px-3.5 py-3">Lantai</th>
+              <th class="px-3.5 py-3">Ruangan</th>
+              <th class="px-3.5 py-3">Aktivitas</th>
+              <th class="px-3.5 py-3">Dipesan Oleh</th>
+              <th class="px-3.5 py-3">Role</th>
+              <th class="px-3.5 py-3">Tag Peserta</th>
+              <th class="px-3.5 py-3">Tujuan</th>
+              <th class="px-3.5 py-3">Status</th>
+              <th class="px-3.5 py-3">Luar Jam</th>
+              <th class="px-3.5 py-3">Dibuat</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-xs">
+            ${rows
+              .map((res) => {
+                const room = getRoomById(res.room_id);
+                const building = room ? getBuildingById(room.building_id) : null;
+                const st = getComputedStatus(res);
+                const stBadge =
+                  st === 'ACTIVE'
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    : st === 'COMPLETED'
+                    ? 'bg-slate-100 text-slate-600 border-slate-200'
+                    : 'bg-rose-50 text-rose-700 border-rose-200';
+
+                return `
+                  <tr onclick="openDetailModal('${res.id}')" class="hover:bg-indigo-50/40 cursor-pointer transition">
+                    <td class="px-3.5 py-3 font-semibold text-slate-800 whitespace-nowrap">${formatDateIndo(res.date, false)}</td>
+                    <td class="px-3.5 py-3 font-mono text-slate-700 whitespace-nowrap">${res.start_time}–${res.end_time}</td>
+                    <td class="px-3.5 py-3 whitespace-nowrap">${escapeHtml(building ? building.code : '-')}</td>
+                    <td class="px-3.5 py-3 whitespace-nowrap">Lt. ${room ? room.floor : '-'}</td>
+                    <td class="px-3.5 py-3 font-semibold text-slate-800 whitespace-nowrap">${escapeHtml(room ? room.name : '-')}</td>
+                    <td class="px-3.5 py-3 whitespace-nowrap">
+                      <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${res.activity_type === 'TRAINING' ? 'bg-emerald-50 text-emerald-700' : 'bg-indigo-50 text-indigo-700'}">
+                        ${res.activity_type === 'TRAINING' ? 'Training' : 'Meeting'}
+                      </span>
+                    </td>
+                    <td class="px-3.5 py-3 font-medium text-slate-800 whitespace-nowrap">${escapeHtml(res.booker_name)}</td>
+                    <td class="px-3.5 py-3 whitespace-nowrap">${escapeHtml(res.booker_role)}</td>
+                    <td class="px-3.5 py-3 whitespace-nowrap">
+                      <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold text-[10px]">${escapeHtml(res.attendee_tag)}</span>
+                    </td>
+                    <td class="px-3.5 py-3 max-w-[200px] truncate" title="${escapeHtml(res.title)}">${escapeHtml(res.title)}</td>
+                    <td class="px-3.5 py-3 whitespace-nowrap">
+                      <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${stBadge}">${getStatusLabelIndo(st)}</span>
+                    </td>
+                    <td class="px-3.5 py-3 whitespace-nowrap">
+                      ${res.is_outside_hours ? '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">Ya</span>' : '<span class="text-slate-400">Tidak</span>'}
+                    </td>
+                    <td class="px-3.5 py-3 text-[11px] text-slate-500 whitespace-nowrap">${formatDateTimeIndo(res.created_at)}</td>
+                  </tr>
+                `;
+              })
+              .join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderChangeHistoryTable(container) {
+      const list = appState.reservation_history;
+      if (list.length === 0) {
+        container.innerHTML = `<div class="p-10 text-center text-xs text-slate-500">Belum ada riwayat perubahan.</div>`;
+        return;
+      }
+
+      const actionColors = {
+        CREATED: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        EDITED: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        CANCELLED: 'bg-rose-50 text-rose-700 border-rose-200',
+        REQUESTED: 'bg-amber-50 text-amber-700 border-amber-200',
+        RESPONDED: 'bg-slate-100 text-slate-700 border-slate-200',
+      };
+
+      container.innerHTML = `
+        <table class="w-full text-left border-collapse min-w-[820px]">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <th class="px-4 py-3">Waktu</th>
+              <th class="px-4 py-3">Aksi</th>
+              <th class="px-4 py-3">Oleh</th>
+              <th class="px-4 py-3">ID Reservasi</th>
+              <th class="px-4 py-3">Nilai Lama</th>
+              <th class="px-4 py-3">Nilai Baru</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-xs">
+            ${list
+              .map(
+                (h) => `
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3 whitespace-nowrap text-slate-500">${formatDateTimeIndo(h.changed_at)}</td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${actionColors[h.action] || 'bg-slate-100'}">${escapeHtml(h.action)}</span>
+                  </td>
+                  <td class="px-4 py-3 font-semibold text-slate-800 whitespace-nowrap">${escapeHtml(h.changed_by)}</td>
+                  <td class="px-4 py-3 font-mono text-[11px] text-slate-500">${escapeHtml(h.reservation_id)}</td>
+                  <td class="px-4 py-3 font-mono text-[10px] text-slate-500 max-w-[220px] break-words">${h.old_values ? escapeHtml(JSON.stringify(h.old_values)) : '-'}</td>
+                  <td class="px-4 py-3 font-mono text-[10px] text-slate-700 max-w-[260px] break-words">${h.new_values ? escapeHtml(JSON.stringify(h.new_values)) : '-'}</td>
+                </tr>`
+              )
+              .join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function getExportRowsData() {
+      const rows = getFilteredLogReservations();
+      const headers = [
+        'Tanggal',
+        'Rentang Waktu (WIB)',
+        'Gedung',
+        'Lantai',
+        'Ruangan',
+        'Jenis Aktivitas',
+        'Dipesan Oleh',
+        'Role',
+        'Tag Peserta',
+        'Tujuan',
+        'Status',
+        'Di Luar Jam Kerja',
+        'Waktu Dibuat',
+      ];
+      const body = rows.map((res) => {
+        const room = getRoomById(res.room_id);
+        const building = room ? getBuildingById(room.building_id) : null;
+        return [
+          res.date,
+          `${res.start_time}-${res.end_time}`,
+          building ? building.code : '-',
+          room ? `Lt. ${room.floor}` : '-',
+          room ? room.name : '-',
+          res.activity_type === 'TRAINING' ? 'Training' : 'Meeting',
+          res.booker_name,
+          res.booker_role,
+          res.attendee_tag,
+          res.title,
+          getStatusLabelIndo(getComputedStatus(res)),
+          res.is_outside_hours ? 'Ya' : 'Tidak',
+          formatDateTimeIndo(res.created_at),
+        ];
+      });
+      return { headers, body };
+    }
+
+    function exportLogCSV() {
+      const { headers, body } = getExportRowsData();
+      const escapeCsv = (val) => `"${String(val).replace(/"/g, '""')}"`;
+      const csvContent = '\uFEFF' + [headers.map(escapeCsv).join(','), ...body.map((r) => r.map(escapeCsv).join(','))].join('\n');
+      downloadBlob(csvContent, `log-reservasi-delta-${getTodayStr()}.csv`, 'text/csv;charset=utf-8;');
+      showToast('File CSV berhasil diunduh.', 'success');
+    }
+
+    function exportLogExcel() {
+      const { headers, body } = getExportRowsData();
+      // Standards-compliant HTML Excel (.xls) table that opens cleanly in Microsoft Excel & Google Sheets
+      const tableHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+        <head><meta charset="UTF-8" /></head>
+        <body>
+          <table border="1">
+            <thead><tr>${headers.map((h) => `<th style="background:#4f46e5;color:#ffffff;font-weight:bold;">${escapeHtml(h)}</th>`).join('')}</tr></thead>
+            <tbody>${body.map((row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
+          </table>
+        </body>
+        </html>
+      `;
+      downloadBlob(tableHtml, `log-reservasi-delta-${getTodayStr()}.xls`, 'application/vnd.ms-excel;charset=utf-8;');
+      showToast('File Excel (.xls) berhasil diunduh.', 'success');
+    }
+
+    function downloadBlob(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    /* =========================================================================
+       16. ADMIN MANAGEMENT VIEW (Section 3.3)
+       ========================================================================= */
+    function renderAdminPanel() {
+      const roomsEl = document.getElementById('admin-rooms-list');
+      roomsEl.innerHTML = appState.rooms
+        .map((r) => {
+          const b = getBuildingById(r.building_id);
+          return `
+            <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-3 ${r.is_active ? 'bg-white' : 'bg-slate-100 opacity-75'}">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-white">${escapeHtml(b.code)} • Lt. ${r.floor}</span>
+                  <span class="text-xs font-bold text-slate-900">${escapeHtml(r.name)}</span>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5">Kapasitas ${r.capacity_ideal}–${r.capacity_max} • ${r.facilities.join(', ')}</p>
+              </div>
+              <button onclick="adminToggleRoomActive('${r.id}')" class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold transition ${r.is_active ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'}">
+                ${r.is_active ? 'Aktif' : 'Nonaktif'}
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+
+      document.getElementById('admin-user-count').textContent = `${appState.users.length} Pengguna`;
+      const usersEl = document.getElementById('admin-users-list');
+      usersEl.innerHTML = appState.users
+        .map(
+          (u) => `
+          <div class="p-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold text-slate-900">${escapeHtml(u.name)} ${activeUser && activeUser.id === u.id ? '<span class="text-[10px] text-indigo-600">(Anda)</span>' : ''}</p>
+              <p class="text-[10px] text-slate-400">Terdaftar: ${formatDateTimeIndo(u.created_at)}</p>
+            </div>
+            <select onchange="adminChangeUserRole('${u.id}', this.value)" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
+              ${ROLES.map((role) => `<option value="${role}" ${u.role === role ? 'selected' : ''}>${role}</option>`).join('')}
+            </select>
+          </div>`
+        )
+        .join('');
+    }
+
+    function adminToggleRoomActive(roomId) {
+      const r = getRoomById(roomId);
+      if (!r) return;
+      r.is_active = !r.is_active;
+      saveState();
+      showToast(`Ruangan "${r.name}" sekarang ${r.is_active ? 'Aktif' : 'Nonaktif'}.`, 'info');
+      renderAll();
+    }
+
+    function adminChangeUserRole(userId, newRole) {
+      const u = appState.users.find((x) => x.id === userId);
+      if (!u) return;
+      u.role = newRole;
+      if (activeUser && activeUser.id === u.id) {
+        activeUser.role = newRole;
+        updateHeaderUserUI();
+      }
+      saveState();
+      showToast(`Role untuk ${u.name} diubah menjadi ${newRole}.`, 'success');
+      renderAll();
+    }
+
+    function confirmResetDemoData() {
+      closeGuideModal();
+      const modal = document.getElementById('action-confirm-modal');
+      const box = document.getElementById('action-confirm-content');
+      box.innerHTML = `
+        <div class="p-5 border-b border-slate-200 bg-slate-50">
+          <h3 class="text-sm font-bold text-slate-900">Reset Data Prototype?</h3>
+        </div>
+        <div class="p-5 space-y-4 text-xs text-slate-600">
+          <p>Semua reservasi uji coba, pengguna baru, dan pesan akan dikembalikan ke data contoh awal Delta Indonesia Group.</p>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeActionConfirmModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 font-semibold text-slate-700">Batal</button>
+            <button onclick="executeResetDemoData()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold">Ya, Reset Data</button>
+          </div>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+    }
+
+    function executeResetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(USER_STORAGE_KEY);
+      closeActionConfirmModal();
+      loadState();
+      activeUser = null;
+      updateHeaderUserUI();
+      showToast('Data prototype berhasil direset ke kondisi awal.', 'success');
+      openLoginModal(false);
+      renderAll();
+    }
+
+    /* =========================================================================
+       17. GUIDE MODAL & BOOTSTRAP
+       ========================================================================= */
+    function openGuideModal() {
+      document.getElementById('guide-modal').classList.remove('hidden');
+    }
+
+    function closeGuideModal() {
+      document.getElementById('guide-modal').classList.add('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      loadActiveUser();
+      updateHeaderUserUI();
+      setRoomCategoryFilter('ALL');
+      switchMainView('timeline');
+
+      // Open Message Log panel by default on wide desktop screens (Section 7.2)
+      if (window.innerWidth >= 1280) {
+        toggleMessageLog(true);
+      }
+
+      if (!activeUser) {
+        openLoginModal(false);
+      } else {
+        checkUnreadRequestsPopup();
+      }
+
+      // Refresh live room status & current time indicator every minute
+      setInterval(() => {
+        if (currentMainView === 'timeline' || currentMainView === 'floorplan') {
+          renderAll();
+        }
+      }, 60000);
+    });
+  </script>
+</body>
+</html>
