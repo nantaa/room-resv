@@ -15,9 +15,19 @@ async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
     headers: { 'Content-Type': 'application/json' },
     ...init,
   });
-  const data = await res.json();
+  const text = await res.text();
+  let data: Record<string, unknown> = {};
+  try {
+    data = text ? (JSON.parse(text) as Record<string, unknown>) : {};
+  } catch {
+    throw new Error(text || `HTTP ${res.status}`);
+  }
   if (!res.ok) {
-    throw new Error(data.error || 'Terjadi kesalahan pada server.');
+    throw new Error(
+      typeof data.error === 'string'
+        ? data.error
+        : 'Terjadi kesalahan pada server.'
+    );
   }
   return data as T;
 }

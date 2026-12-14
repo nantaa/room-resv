@@ -33,6 +33,7 @@ async function appendHistory(entries: ReservationHistory[]): Promise<void> {
 }
 
 export async function handleReservationsRequest(req: Request): Promise<Response> {
+  try {
   if (req.method === 'GET') {
     const [reservations, history] = await Promise.all([
       getReservations(),
@@ -384,6 +385,12 @@ export async function handleReservationsRequest(req: Request): Promise<Response>
   }
 
   return jsonResponse({ error: 'Method tidak didukung.' }, 405);
+  } catch (err) {
+    return jsonResponse(
+      { error: err instanceof Error ? err.message : 'Internal server error' },
+      500
+    );
+  }
 }
 
 export const GET = handleReservationsRequest;

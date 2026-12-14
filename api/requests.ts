@@ -30,6 +30,7 @@ import {
 } from './_store';
 
 export async function handleSlotRequests(req: Request): Promise<Response> {
+  try {
   if (req.method === 'GET') {
     const requests = await getSlotRequests();
     return jsonResponse({ requests });
@@ -364,6 +365,12 @@ export async function handleSlotRequests(req: Request): Promise<Response> {
   }
 
   return jsonResponse({ error: 'Method tidak didukung.' }, 405);
+  } catch (err) {
+    return jsonResponse(
+      { error: err instanceof Error ? err.message : 'Internal server error' },
+      500
+    );
+  }
 }
 
 export const GET = handleSlotRequests;
