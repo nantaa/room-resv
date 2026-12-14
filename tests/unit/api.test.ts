@@ -126,7 +126,7 @@ describe('Netlify Functions API', () => {
     expect(okCancel.status).toBe(200);
   });
 
-  it('memproses alur Minta Slot Ini hingga pembatalan oleh pemesan pertama', async () => {
+  it('memproses alur Minta Slot Ini -> isi jadwal -> disetujui pemesan pertama -> otomatis mengambil alih slot', async () => {
     const u1 = await (await handleAuthRequest(makeRequest('http://localhost/api/auth', 'POST', { name: 'Andi', role: 'PIC' }))).json();
     const u2 = await (await handleAuthRequest(makeRequest('http://localhost/api/auth', 'POST', { name: 'Sinta', role: 'Marketing' }))).json();
 
@@ -149,6 +149,14 @@ describe('Netlify Functions API', () => {
       makeRequest('http://localhost/api/requests', 'POST', {
         reservation_id: created.created[0].id,
         requester_id: u2.user.id,
+        proposed_booking: {
+          title: 'Presentasi Klien Urgent',
+          activity_type: 'MEETING',
+          attendee_tag: 'Marketing',
+          date: '2026-12-16',
+          start_hhmm: '13:00',
+          end_hhmm: '15:00',
+        },
       })
     );
     expect(reqRes.status).toBe(201);
@@ -164,7 +172,11 @@ describe('Netlify Functions API', () => {
     expect(respondRes.status).toBe(200);
 
     const afterResv = await (await handleReservationsRequest(makeRequest('http://localhost/api/reservations'))).json();
+    expect(afterResv.reservations).toHaveLength(2);
     expect(afterResv.reservations[0].status).toBe('CANCELLED');
+    expect(afterResv.reservations[1].status).toBe('ACTIVE');
+    expect(afterResv.reservations[1].booker_name).toBe('Sinta');
+    expect(afterResv.reservations[1].title).toBe('Presentasi Klien Urgent');
   });
 });
 

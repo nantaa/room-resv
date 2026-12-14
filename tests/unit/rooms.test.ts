@@ -12,11 +12,11 @@ describe('Master Data Ruangan & Gedung', () => {
     const names = INITIAL_ROOMS.map((r) => r.name);
     expect(names).toEqual([
       'Ruang Rapat LSP/HIPKI',
-      'Ruang Kelas A-45 (Lt. 3)',
+      'Ruang Kelas DNP',
       'Ruang Rapat Aquarium',
       'Ruang Rapat BSI',
-      'Ruang Kelas H-20/21 A (Lt. 3)',
-      'Ruang Kelas H-20/21 B (Lt. 3)',
+      'Ruang Kelas DIP H-21',
+      'Ruang Kelas DIP H-20',
     ]);
   });
 
@@ -25,4 +25,3 @@ describe('Master Data Ruangan & Gedung', () => {
     expect(CATEGORY_LABELS.MEETING).toBe('Ruang Rapat');
   });
 });
-

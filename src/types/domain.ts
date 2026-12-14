@@ -77,6 +77,16 @@ export interface Reservation {
   updated_at: string;
 }
 
+export interface ProposedBooking {
+  title: string;
+  activity_type: ActivityType;
+  attendee_tag: AttendeeTag;
+  date: string;
+  start_hhmm: string;
+  end_hhmm: string;
+  edit_pin_hash?: string | null;
+}
+
 export interface SlotRequest {
   id: string;
   reservation_id: string;
@@ -88,6 +98,7 @@ export interface SlotRequest {
   room_name: string;
   date_label: string;
   time_label: string;
+  proposed_booking?: ProposedBooking;
   response: SlotRequestResponse;
   created_at: string;
   read_at: string | null;

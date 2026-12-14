@@ -26,7 +26,8 @@ describe('ResourceTimeline (Opsi A)', () => {
     expect(screen.getAllByText('Ruang Rapat LSP/HIPKI').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Ruang Rapat Aquarium').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Ruang Rapat BSI').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('Ruang Kelas A-45 (Lt. 3)').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Ruang Kelas DNP').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Ruang Kelas DIP H-21').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Ruang Kelas DIP H-20').length).toBeGreaterThan(0);
   });
 });
-

@@ -173,9 +173,24 @@ export function App() {
     setHistory(resvRes.history);
   }
 
-  async function handleCreateSlotRequest(reservation_id: string) {
+  async function handleCreateSlotRequest(
+    reservation_id: string,
+    proposed_booking: {
+      title: string;
+      activity_type: 'MEETING' | 'TRAINING';
+      attendee_tag: string;
+      date: string;
+      start_hhmm: string;
+      end_hhmm: string;
+      pin?: string;
+    }
+  ) {
     if (!currentUser) return;
-    await api.createSlotRequest({ reservation_id, requester_id: currentUser.id });
+    await api.createSlotRequest({
+      reservation_id,
+      requester_id: currentUser.id,
+      proposed_booking,
+    });
     const reqRes = await api.getSlotRequests();
     setRequests(reqRes.requests);
   }

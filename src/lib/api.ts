@@ -115,7 +115,19 @@ export const api = {
 
   getSlotRequests: () =>
     requestJson<{ requests: SlotRequest[] }>('/api/requests'),
-  createSlotRequest: (payload: { reservation_id: string; requester_id: string }) =>
+  createSlotRequest: (payload: {
+    reservation_id: string;
+    requester_id: string;
+    proposed_booking: {
+      title: string;
+      activity_type: ActivityType;
+      attendee_tag: AttendeeTag;
+      date: string;
+      start_hhmm: string;
+      end_hhmm: string;
+      pin?: string;
+    };
+  }) =>
     requestJson<{ request: SlotRequest }>('/api/requests', {
       method: 'POST',
       body: JSON.stringify(payload),

@@ -1,4 +1,4 @@
-# Project Specification: Visual Room & Training Reservation System
+so # Project Specification: Visual Room & Training Reservation System
 **Organization:** Delta Indonesia Group
 **Version:** 1.1 (MVP / Core Booking, Slot Requests & Reservation Log)
 **Status:** Draft, pending UI and tech stack selection

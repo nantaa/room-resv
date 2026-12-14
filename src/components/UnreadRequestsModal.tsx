@@ -23,10 +23,10 @@ export function UnreadRequestsModal({
           </div>
           <div>
             <h2 className="text-base font-bold text-slate-900">
-              Permintaan Slot Masuk ({requests.length})
+              Permintaan Ambil Alih Slot ({requests.length})
             </h2>
             <p className="text-xs text-slate-500">
-              Rekan tim meminta jadwal ruangan Anda berikut ini.
+              Jika disetujui, jadwal Anda dibatalkan dan langsung diambil alih pemohon.
             </p>
           </div>
         </div>
@@ -43,20 +43,27 @@ export function UnreadRequestsModal({
               <div className="text-xs text-slate-600">
                 {r.room_name} • {r.date_label} • {r.time_label}
               </div>
+              {r.proposed_booking && (
+                <div className="text-[11px] bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700">
+                  Rencana pengambilalihan: <strong>{r.proposed_booking.title}</strong> (
+                  {r.proposed_booking.activity_type} • Tag:{' '}
+                  {r.proposed_booking.attendee_tag})
+                </div>
+              )}
               <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={() => onRespond(r.id, 'KEPT')}
                   className="flex-1 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold"
                 >
-                  Pertahankan Jadwal
+                  Tolak (Pertahankan)
                 </button>
                 <button
                   type="button"
                   onClick={() => onRespond(r.id, 'CANCELLED')}
-                  className="flex-1 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold"
+                  className="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"
                 >
-                  Batalkan Jadwal
+                  Setujui &amp; Serahkan Slot
                 </button>
               </div>
             </div>
@@ -76,4 +83,3 @@ export function UnreadRequestsModal({
     </div>
   );
 }
-

@@ -54,7 +54,7 @@ export function MessageLogDrawer({
                     {r.requester_name} ({r.requester_role}) → {r.recipient_name}
                   </div>
                   <span
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
                       r.response === 'PENDING'
                         ? 'bg-amber-100 text-amber-800'
                         : r.response === 'CANCELLED'
@@ -65,8 +65,8 @@ export function MessageLogDrawer({
                     {r.response === 'PENDING'
                       ? 'Menunggu'
                       : r.response === 'CANCELLED'
-                      ? 'Dilepas'
-                      : 'Dipertahankan'}
+                      ? 'Disetujui & Diambil Alih'
+                      : 'Ditolak'}
                   </span>
                 </div>
 
@@ -75,6 +75,12 @@ export function MessageLogDrawer({
                   <div>
                     {r.date_label} • {r.time_label}
                   </div>
+                  {r.proposed_booking && (
+                    <div className="mt-1 text-slate-700">
+                      Jadwal pemohon: <strong>{r.proposed_booking.title}</strong> (
+                      {r.proposed_booking.activity_type})
+                    </div>
+                  )}
                 </div>
 
                 {r.response === 'PENDING' && isRecipient && (
@@ -84,15 +90,15 @@ export function MessageLogDrawer({
                       onClick={() => onRespond(r.id, 'KEPT')}
                       className="flex-1 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-[11px] font-semibold"
                     >
-                      Pertahankan Jadwal
+                      Tolak (Pertahankan)
                     </button>
                     <button
                       type="button"
                       onClick={() => onRespond(r.id, 'CANCELLED')}
-                      className="flex-1 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-semibold inline-flex items-center justify-center gap-1"
+                      className="flex-1 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold inline-flex items-center justify-center gap-1"
                     >
                       <Check className="w-3.5 h-3.5" />
-                      Batalkan Jadwal
+                      Setujui &amp; Serahkan
                     </button>
                   </div>
                 )}
@@ -104,4 +110,3 @@ export function MessageLogDrawer({
     </aside>
   );
 }
-
