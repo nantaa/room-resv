@@ -27,10 +27,14 @@ export function resetMemoryStoreForTests(): void {
 }
 
 function isNetlifyBlobsAvailable(): boolean {
-  return Boolean(
+  if (
+    (globalThis as { netlifyBlobsContext?: unknown }).netlifyBlobsContext ||
     process.env.NETLIFY_BLOBS_CONTEXT ||
-      (process.env.SITE_ID && process.env.NETLIFY_AUTH_TOKEN)
-  );
+    (process.env.SITE_ID && process.env.NETLIFY_AUTH_TOKEN)
+  ) {
+    return true;
+  }
+  return !process.env.VITEST;
 }
 
 async function readWithEtag<T>(key: string, defaultValue: T): Promise<{ data: T; etag: string | null }> {
