@@ -5,7 +5,7 @@ import {
   getUsers,
   jsonResponse,
   updateCollectionWithLock,
-} from './_store';
+} from './_store.js';
 
 export async function handleAuthRequest(req: Request): Promise<Response> {
   try {

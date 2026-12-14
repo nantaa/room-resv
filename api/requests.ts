@@ -7,7 +7,7 @@ import {
   isAdminOrSuperadmin,
   isOutsideWorkingHours,
   toWibIso,
-} from '../src/lib/reservationRules';
+} from '../src/lib/reservationRules.js';
 import type {
   ActivityType,
   AttendeeTag,
@@ -27,7 +27,7 @@ import {
   readCollection,
   type RoomsState,
   updateCollectionWithLock,
-} from './_store';
+} from './_store.js';
 
 export async function handleSlotRequests(req: Request): Promise<Response> {
   try {

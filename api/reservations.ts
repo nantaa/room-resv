@@ -5,7 +5,7 @@ import {
   isAdminOrSuperadmin,
   isOutsideWorkingHours,
   toWibIso,
-} from '../src/lib/reservationRules';
+} from '../src/lib/reservationRules.js';
 import type {
   ActivityType,
   AttendeeTag,
@@ -21,7 +21,7 @@ import {
   jsonResponse,
   sanitizeReservation,
   updateCollectionWithLock,
-} from './_store';
+} from './_store.js';
 
 async function appendHistory(entries: ReservationHistory[]): Promise<void> {
   if (entries.length === 0) return;

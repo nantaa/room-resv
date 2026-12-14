@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { Redis } from '@upstash/redis';
-import { INITIAL_BUILDINGS, INITIAL_ROOMS } from '../src/data/rooms';
+import { INITIAL_BUILDINGS, INITIAL_ROOMS } from '../src/data/rooms.js';
 import type {
   Building,
   Reservation,

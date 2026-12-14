@@ -7,7 +7,7 @@ import {
   readCollection,
   type RoomsState,
   updateCollectionWithLock,
-} from './_store';
+} from './_store.js';
 
 export async function handleRoomsRequest(req: Request): Promise<Response> {
   try {
