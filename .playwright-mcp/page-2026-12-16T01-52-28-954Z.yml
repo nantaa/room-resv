@@ -1,0 +1,298 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e6]:
+      - generic [ref=e13]:
+        - heading "Delta Indonesia Group" [level=1] [ref=e15]
+        - paragraph [ref=e16]: Sistem Reservasi Ruangan & Ruang Kelas • WIB
+      - navigation "Navigasi Utama" [ref=e17]:
+        - button "Linimasa Ruangan" [ref=e18] [cursor=pointer]
+        - button "Log Reservasi" [ref=e21] [cursor=pointer]
+      - generic [ref=e25]:
+        - button "Pesan Ruangan" [ref=e26] [cursor=pointer]
+        - button "Log Pesan" [ref=e29] [cursor=pointer]
+  - main [ref=e33]:
+    - generic [ref=e34]:
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - generic [ref=e43]:
+            - heading "Gedung A-45" [level=2] [ref=e44]
+            - paragraph [ref=e45]: 2 ruangan aktif
+          - generic [ref=e46]: "Kode: A-45"
+        - generic [ref=e47]:
+          - generic [ref=e48]:
+            - generic [ref=e49]: Lantai 1 (Lt. 1)
+            - generic [ref=e51]:
+              - generic [ref=e52]:
+                - generic [ref=e53]:
+                  - heading "Ruang Rapat LSP/HIPKI" [level=3] [ref=e54]
+                  - generic [ref=e55]: Tersedia
+                - generic [ref=e56]:
+                  - generic [ref=e57]: Ruang Rapat
+                  - generic [ref=e58]: 8–10
+              - generic [ref=e64]:
+                - generic [ref=e65]: TV
+                - generic [ref=e69]: AC
+              - generic [ref=e74]:
+                - generic [ref=e75]: Kosong sepanjang hari
+                - button "+ Pesan" [ref=e79] [cursor=pointer]
+          - generic [ref=e80]:
+            - generic [ref=e81]: Lantai 3 (Lt. 3)
+            - generic [ref=e83]:
+              - generic [ref=e84]:
+                - generic [ref=e85]:
+                  - heading "Ruang Kelas DNP" [level=3] [ref=e86]
+                  - generic [ref=e87]: Tersedia
+                - generic [ref=e88]:
+                  - generic [ref=e89]: Ruang Kelas
+                  - generic [ref=e90]: 15–20
+              - generic [ref=e96]:
+                - generic [ref=e97]: Projector
+                - generic [ref=e103]: Mic-Speaker
+                - generic [ref=e107]: AC
+              - generic [ref=e112]:
+                - generic [ref=e113]: Kosong sepanjang hari
+                - button "+ Pesan" [ref=e117] [cursor=pointer]
+      - generic [ref=e118]:
+        - generic [ref=e119]:
+          - generic [ref=e126]:
+            - heading "Gedung H-20 / H-21" [level=2] [ref=e127]
+            - paragraph [ref=e128]: 4 ruangan aktif
+          - generic [ref=e129]: "Kode: H-20/21"
+        - generic [ref=e130]:
+          - generic [ref=e131]:
+            - generic [ref=e132]: Lantai 1 (Lt. 1)
+            - generic [ref=e134]:
+              - generic [ref=e135]:
+                - generic [ref=e136]:
+                  - heading "Ruang Rapat Aquarium" [level=3] [ref=e137]
+                  - generic [ref=e138]: Tersedia
+                - generic [ref=e139]:
+                  - generic [ref=e140]: Ruang Rapat
+                  - generic [ref=e141]: 7–10
+              - generic [ref=e147]:
+                - generic [ref=e148]: TV
+                - generic [ref=e152]: AC
+              - generic [ref=e157]:
+                - generic [ref=e158]: Kosong sepanjang hari
+                - button "+ Pesan" [ref=e162] [cursor=pointer]
+          - generic [ref=e163]:
+            - generic [ref=e164]: Lantai 2 (Lt. 2)
+            - generic [ref=e166]:
+              - generic [ref=e167]:
+                - generic [ref=e168]:
+                  - heading "Ruang Rapat BSI" [level=3] [ref=e169]
+                  - generic [ref=e170]: Tersedia
+                - generic [ref=e171]:
+                  - generic [ref=e172]: Ruang Rapat
+                  - generic [ref=e173]: 5–10
+              - generic [ref=e179]:
+                - generic [ref=e180]: TV
+                - generic [ref=e184]: AC
+              - generic [ref=e189]:
+                - generic [ref=e190]: Kosong sepanjang hari
+                - button "+ Pesan" [ref=e194] [cursor=pointer]
+          - generic [ref=e195]:
+            - generic [ref=e196]: Lantai 3 (Lt. 3)
+            - generic [ref=e197]:
+              - generic [ref=e198]:
+                - generic [ref=e199]:
+                  - generic [ref=e200]:
+                    - heading "Ruang Kelas DIP H-21" [level=3] [ref=e201]
+                    - generic [ref=e202]: Tersedia
+                  - generic [ref=e203]:
+                    - generic [ref=e204]: Ruang Kelas
+                    - generic [ref=e205]: 15–20
+                - generic [ref=e211]:
+                  - generic [ref=e212]: Projector
+                  - generic [ref=e218]: Mic-Speaker
+                  - generic [ref=e222]: AC
+                - generic [ref=e227]:
+                  - generic [ref=e228]: Kosong sepanjang hari
+                  - button "+ Pesan" [ref=e232] [cursor=pointer]
+              - generic [ref=e233]:
+                - generic [ref=e234]:
+                  - generic [ref=e235]:
+                    - heading "Ruang Kelas DIP H-20" [level=3] [ref=e236]
+                    - generic [ref=e237]: Tersedia
+                  - generic [ref=e238]:
+                    - generic [ref=e239]: Ruang Kelas
+                    - generic [ref=e240]: 15–20
+                - generic [ref=e246]:
+                  - generic [ref=e247]: Projector
+                  - generic [ref=e253]: Mic-Speaker
+                  - generic [ref=e257]: AC
+                - generic [ref=e262]:
+                  - generic [ref=e263]: Kosong sepanjang hari
+                  - button "+ Pesan" [ref=e267] [cursor=pointer]
+    - generic [ref=e268]:
+      - generic [ref=e269]:
+        - generic [ref=e270]:
+          - button "Semua (6)" [ref=e271] [cursor=pointer]
+          - button "Ruang Rapat (3)" [ref=e272] [cursor=pointer]
+          - button "Ruang Kelas (3)" [ref=e273] [cursor=pointer]
+        - generic [ref=e274]:
+          - generic [ref=e275]:
+            - button "Harian" [ref=e276] [cursor=pointer]
+            - button "Mingguan" [ref=e277] [cursor=pointer]
+          - generic [ref=e278]:
+            - button "Sebelumnya" [ref=e279] [cursor=pointer]
+            - textbox [ref=e282]: 2026-12-16
+            - button "Berikutnya" [ref=e283] [cursor=pointer]
+      - generic [ref=e286]:
+        - generic [ref=e287]: Meeting
+        - generic [ref=e289]: Training
+        - generic [ref=e291]: Di Luar Jam Kerja (Sen–Jum 08:00–17:00 WIB)
+      - generic [ref=e294]:
+        - generic [ref=e295]:
+          - generic [ref=e296]: Ruangan
+          - generic [ref=e297]:
+            - generic [ref=e298]: 07:00
+            - generic [ref=e299]: 08:00
+            - generic [ref=e300]: 09:00
+            - generic [ref=e301]: 10:00
+            - generic [ref=e302]: 11:00
+            - generic [ref=e303]: 12:00
+            - generic [ref=e304]: 13:00
+            - generic [ref=e305]: 14:00
+            - generic [ref=e306]: 15:00
+            - generic [ref=e307]: 16:00
+            - generic [ref=e308]: 17:00
+            - generic [ref=e309]: 18:00
+            - generic [ref=e310]: 19:00
+            - generic [ref=e311]: 20:00
+        - generic [ref=e312]:
+          - generic [ref=e313]:
+            - generic [ref=e314]: Ruang Rapat LSP/HIPKI
+            - generic [ref=e315]: A-45 • Lt. 1 • Ruang Rapat
+          - generic [ref=e316]:
+            - button "Pesan Ruang Rapat LSP/HIPKI mulai 07:00" [ref=e317] [cursor=pointer]
+            - button "Pesan Ruang Rapat LSP/HIPKI mulai 08:00" [ref=e318] [cursor=pointer]
+            - button "Pesan Ruang Rapat LSP/HIPKI mulai 09:00" [ref=e319] [cursor=pointer]
+            - button "Pesan Ruang Rapat LSP/HIPKI mulai 10:00" [ref=e320] [cursor=pointer]
+            - button "Pesan Ruang Rapat LSP/HIPKI mulai 11:00" [ref=e321] [cursor=pointer]
+            - button "Pesan Ruang Rapat LSP/HIPKI mulai 12:00" [ref=e322] [cursor=pointer]
+            - button "Pesan Ruang Rapat LSP/HIPKI mulai 13:00" [ref=e323] [cursor=pointer]
+            - button "Pesan Ruang Rapat LSP/HIPKI mulai 14:00" [ref=e324] [cursor=pointer]
+            - button "Pesan Ruang Rapat LSP/HIPKI mulai 15:00" [ref=e325] [cursor=pointer]
+            - button "Pesan Ruang Rapat LSP/HIPKI mulai 16:00" [ref=e326] [cursor=pointer]
+            - button "Pesan Ruang Rapat LSP/HIPKI mulai 17:00" [ref=e327] [cursor=pointer]
+            - button "Pesan Ruang Rapat LSP/HIPKI mulai 18:00" [ref=e328] [cursor=pointer]
+            - button "Pesan Ruang Rapat LSP/HIPKI mulai 19:00" [ref=e329] [cursor=pointer]
+            - button "Pesan Ruang Rapat LSP/HIPKI mulai 20:00" [ref=e330] [cursor=pointer]
+        - generic [ref=e331]:
+          - generic [ref=e332]:
+            - generic [ref=e333]: Ruang Kelas DNP
+            - generic [ref=e334]: A-45 • Lt. 3 • Ruang Kelas
+          - generic [ref=e335]:
+            - button "Pesan Ruang Kelas DNP mulai 07:00" [ref=e336] [cursor=pointer]
+            - button "Pesan Ruang Kelas DNP mulai 08:00" [ref=e337] [cursor=pointer]
+            - button "Pesan Ruang Kelas DNP mulai 09:00" [ref=e338] [cursor=pointer]
+            - button "Pesan Ruang Kelas DNP mulai 10:00" [ref=e339] [cursor=pointer]
+            - button "Pesan Ruang Kelas DNP mulai 11:00" [ref=e340] [cursor=pointer]
+            - button "Pesan Ruang Kelas DNP mulai 12:00" [ref=e341] [cursor=pointer]
+            - button "Pesan Ruang Kelas DNP mulai 13:00" [ref=e342] [cursor=pointer]
+            - button "Pesan Ruang Kelas DNP mulai 14:00" [ref=e343] [cursor=pointer]
+            - button "Pesan Ruang Kelas DNP mulai 15:00" [ref=e344] [cursor=pointer]
+            - button "Pesan Ruang Kelas DNP mulai 16:00" [ref=e345] [cursor=pointer]
+            - button "Pesan Ruang Kelas DNP mulai 17:00" [ref=e346] [cursor=pointer]
+            - button "Pesan Ruang Kelas DNP mulai 18:00" [ref=e347] [cursor=pointer]
+            - button "Pesan Ruang Kelas DNP mulai 19:00" [ref=e348] [cursor=pointer]
+            - button "Pesan Ruang Kelas DNP mulai 20:00" [ref=e349] [cursor=pointer]
+        - generic [ref=e350]:
+          - generic [ref=e351]:
+            - generic [ref=e352]: Ruang Rapat Aquarium
+            - generic [ref=e353]: H-20/21 • Lt. 1 • Ruang Rapat
+          - generic [ref=e354]:
+            - button "Pesan Ruang Rapat Aquarium mulai 07:00" [ref=e355] [cursor=pointer]
+            - button "Pesan Ruang Rapat Aquarium mulai 08:00" [ref=e356] [cursor=pointer]
+            - button "Pesan Ruang Rapat Aquarium mulai 09:00" [ref=e357] [cursor=pointer]
+            - button "Pesan Ruang Rapat Aquarium mulai 10:00" [ref=e358] [cursor=pointer]
+            - button "Pesan Ruang Rapat Aquarium mulai 11:00" [ref=e359] [cursor=pointer]
+            - button "Pesan Ruang Rapat Aquarium mulai 12:00" [ref=e360] [cursor=pointer]
+            - button "Pesan Ruang Rapat Aquarium mulai 13:00" [ref=e361] [cursor=pointer]
+            - button "Pesan Ruang Rapat Aquarium mulai 14:00" [ref=e362] [cursor=pointer]
+            - button "Pesan Ruang Rapat Aquarium mulai 15:00" [ref=e363] [cursor=pointer]
+            - button "Pesan Ruang Rapat Aquarium mulai 16:00" [ref=e364] [cursor=pointer]
+            - button "Pesan Ruang Rapat Aquarium mulai 17:00" [ref=e365] [cursor=pointer]
+            - button "Pesan Ruang Rapat Aquarium mulai 18:00" [ref=e366] [cursor=pointer]
+            - button "Pesan Ruang Rapat Aquarium mulai 19:00" [ref=e367] [cursor=pointer]
+            - button "Pesan Ruang Rapat Aquarium mulai 20:00" [ref=e368] [cursor=pointer]
+        - generic [ref=e369]:
+          - generic [ref=e370]:
+            - generic [ref=e371]: Ruang Rapat BSI
+            - generic [ref=e372]: H-20/21 • Lt. 2 • Ruang Rapat
+          - generic [ref=e373]:
+            - button "Pesan Ruang Rapat BSI mulai 07:00" [ref=e374] [cursor=pointer]
+            - button "Pesan Ruang Rapat BSI mulai 08:00" [ref=e375] [cursor=pointer]
+            - button "Pesan Ruang Rapat BSI mulai 09:00" [ref=e376] [cursor=pointer]
+            - button "Pesan Ruang Rapat BSI mulai 10:00" [ref=e377] [cursor=pointer]
+            - button "Pesan Ruang Rapat BSI mulai 11:00" [ref=e378] [cursor=pointer]
+            - button "Pesan Ruang Rapat BSI mulai 12:00" [ref=e379] [cursor=pointer]
+            - button "Pesan Ruang Rapat BSI mulai 13:00" [ref=e380] [cursor=pointer]
+            - button "Pesan Ruang Rapat BSI mulai 14:00" [ref=e381] [cursor=pointer]
+            - button "Pesan Ruang Rapat BSI mulai 15:00" [ref=e382] [cursor=pointer]
+            - button "Pesan Ruang Rapat BSI mulai 16:00" [ref=e383] [cursor=pointer]
+            - button "Pesan Ruang Rapat BSI mulai 17:00" [ref=e384] [cursor=pointer]
+            - button "Pesan Ruang Rapat BSI mulai 18:00" [ref=e385] [cursor=pointer]
+            - button "Pesan Ruang Rapat BSI mulai 19:00" [ref=e386] [cursor=pointer]
+            - button "Pesan Ruang Rapat BSI mulai 20:00" [ref=e387] [cursor=pointer]
+        - generic [ref=e388]:
+          - generic [ref=e389]:
+            - generic [ref=e390]: Ruang Kelas DIP H-21
+            - generic [ref=e391]: H-20/21 • Lt. 3 • Ruang Kelas
+          - generic [ref=e392]:
+            - button "Pesan Ruang Kelas DIP H-21 mulai 07:00" [ref=e393] [cursor=pointer]
+            - button "Pesan Ruang Kelas DIP H-21 mulai 08:00" [ref=e394] [cursor=pointer]
+            - button "Pesan Ruang Kelas DIP H-21 mulai 09:00" [ref=e395] [cursor=pointer]
+            - button "Pesan Ruang Kelas DIP H-21 mulai 10:00" [ref=e396] [cursor=pointer]
+            - button "Pesan Ruang Kelas DIP H-21 mulai 11:00" [ref=e397] [cursor=pointer]
+            - button "Pesan Ruang Kelas DIP H-21 mulai 12:00" [ref=e398] [cursor=pointer]
+            - button "Pesan Ruang Kelas DIP H-21 mulai 13:00" [ref=e399] [cursor=pointer]
+            - button "Pesan Ruang Kelas DIP H-21 mulai 14:00" [ref=e400] [cursor=pointer]
+            - button "Pesan Ruang Kelas DIP H-21 mulai 15:00" [ref=e401] [cursor=pointer]
+            - button "Pesan Ruang Kelas DIP H-21 mulai 16:00" [ref=e402] [cursor=pointer]
+            - button "Pesan Ruang Kelas DIP H-21 mulai 17:00" [ref=e403] [cursor=pointer]
+            - button "Pesan Ruang Kelas DIP H-21 mulai 18:00" [ref=e404] [cursor=pointer]
+            - button "Pesan Ruang Kelas DIP H-21 mulai 19:00" [ref=e405] [cursor=pointer]
+            - button "Pesan Ruang Kelas DIP H-21 mulai 20:00" [ref=e406] [cursor=pointer]
+        - generic [ref=e407]:
+          - generic [ref=e408]:
+            - generic [ref=e409]: Ruang Kelas DIP H-20
+            - generic [ref=e410]: H-20/21 • Lt. 3 • Ruang Kelas
+          - generic [ref=e411]:
+            - button "Pesan Ruang Kelas DIP H-20 mulai 07:00" [ref=e412] [cursor=pointer]
+            - button "Pesan Ruang Kelas DIP H-20 mulai 08:00" [ref=e413] [cursor=pointer]
+            - button "Pesan Ruang Kelas DIP H-20 mulai 09:00" [ref=e414] [cursor=pointer]
+            - button "Pesan Ruang Kelas DIP H-20 mulai 10:00" [ref=e415] [cursor=pointer]
+            - button "Pesan Ruang Kelas DIP H-20 mulai 11:00" [ref=e416] [cursor=pointer]
+            - button "Pesan Ruang Kelas DIP H-20 mulai 12:00" [ref=e417] [cursor=pointer]
+            - button "Pesan Ruang Kelas DIP H-20 mulai 13:00" [ref=e418] [cursor=pointer]
+            - button "Pesan Ruang Kelas DIP H-20 mulai 14:00" [ref=e419] [cursor=pointer]
+            - button "Pesan Ruang Kelas DIP H-20 mulai 15:00" [ref=e420] [cursor=pointer]
+            - button "Pesan Ruang Kelas DIP H-20 mulai 16:00" [ref=e421] [cursor=pointer]
+            - button "Pesan Ruang Kelas DIP H-20 mulai 17:00" [ref=e422] [cursor=pointer]
+            - button "Pesan Ruang Kelas DIP H-20 mulai 18:00" [ref=e423] [cursor=pointer]
+            - button "Pesan Ruang Kelas DIP H-20 mulai 19:00" [ref=e424] [cursor=pointer]
+            - button "Pesan Ruang Kelas DIP H-20 mulai 20:00" [ref=e425] [cursor=pointer]
+  - generic [ref=e427]:
+    - generic [ref=e435]:
+      - heading "Masuk Sistem Reservasi" [level=2] [ref=e436]
+      - paragraph [ref=e437]: Gunakan nama lengkap (peka huruf besar/kecil)
+    - generic [ref=e438]:
+      - generic [ref=e439]:
+        - generic [ref=e440]: Nama Lengkap
+        - textbox "Ketik nama lengkap Anda..." [active] [ref=e441]
+      - generic [ref=e442]:
+        - generic [ref=e443]: Pilih Peran (Role)
+        - generic [ref=e444]:
+          - button "PIC" [ref=e445] [cursor=pointer]
+          - button "Marketing" [ref=e446] [cursor=pointer]
+          - button "Finance" [ref=e447] [cursor=pointer]
+          - button "Multimedia" [ref=e448] [cursor=pointer]
+          - button "Management" [ref=e449] [cursor=pointer]
+          - button "Admin" [ref=e450] [cursor=pointer]
+          - button "DNP" [ref=e451] [cursor=pointer]
+          - button "BSI" [ref=e452] [cursor=pointer]
+          - button "Lainnya" [ref=e453] [cursor=pointer]
+          - button "Superadmin" [ref=e454] [cursor=pointer]
+      - button "Masuk & Lanjutkan" [ref=e458] [cursor=pointer]

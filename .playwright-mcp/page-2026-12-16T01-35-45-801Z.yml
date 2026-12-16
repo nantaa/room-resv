@@ -1,0 +1,30 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]: Delta Indonesia Group
+    - navigation "Navigasi slide" [ref=e5]:
+      - button "Sampul" [ref=e6] [cursor=pointer]
+      - button "Lingkup" [ref=e7] [cursor=pointer]
+      - button "Program" [ref=e8] [cursor=pointer]
+      - button "Kalibrasi" [ref=e9] [cursor=pointer]
+      - button "Kapasitas" [ref=e10] [cursor=pointer]
+      - button "Linimasa" [ref=e11] [cursor=pointer]
+      - button "Tata Kelola" [ref=e12] [cursor=pointer]
+  - main [ref=e15]:
+    - region "Sampul" [ref=e16]:
+      - img "Ilustrasi arsitektur kaca dan cahaya emerald-teal"
+      - generic [ref=e17]:
+        - heading "Program Kerja 2027" [level=1] [ref=e18]
+        - paragraph [ref=e19]: Fullstack Developer · Delta Indonesia Group (PT DIP, PT DNP, PT BSI)
+        - button "Mulai Presentasi →" [ref=e20] [cursor=pointer]
+  - contentinfo [ref=e21]:
+    - generic [ref=e22]:
+      - text: Panah
+      - strong [ref=e23]: ← / →
+      - text: untuk pindah slide ·
+      - strong [ref=e24]: F
+      - text: layar penuh
+    - generic [ref=e25]:
+      - button "← Sebelumnya" [disabled] [ref=e26]
+      - generic [ref=e27]: 01 / 07
+      - button "Berikutnya →" [ref=e28] [cursor=pointer]
+      - button "Layar Penuh" [ref=e29] [cursor=pointer]

@@ -1,0 +1,410 @@
+- generic [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - generic [ref=f1e4]:
+      - generic [ref=f1e9]:
+        - generic [ref=f1e10]:
+          - heading "Delta Indonesia Group" [level=1] [ref=f1e11]
+          - generic [ref=f1e12]: v1.1 Prototype
+        - paragraph [ref=f1e13]: Sistem Reservasi Ruangan & Training • WIB
+      - navigation "Navigasi Utama" [ref=f1e14]:
+        - 'button "Opsi A: Linimasa" [ref=f1e15] [cursor=pointer]'
+        - 'button "Opsi B: Denah Lantai" [ref=f1e18] [cursor=pointer]'
+        - button "Log Reservasi" [ref=f1e21] [cursor=pointer]
+      - generic [ref=f1e24]:
+        - button "Pesan Ruangan" [ref=f1e25] [cursor=pointer]
+        - button "Log Pesan" [ref=f1e29] [cursor=pointer]
+        - button "Panduan Prototype & Spesifikasi" [ref=f1e33] [cursor=pointer]
+        - generic [ref=f1e36]:
+          - generic [ref=f1e37]:
+            - generic [ref=f1e38]: Belum Masuk
+            - generic [ref=f1e39]: "-"
+          - button "Ganti Pengguna" [ref=f1e40] [cursor=pointer]
+  - generic [ref=f1e44]:
+    - main [ref=f1e45]:
+      - generic [ref=f1e46]:
+        - generic [ref=f1e47]:
+          - generic [ref=f1e48]:
+            - generic [ref=f1e49]: "Filter Ruangan:"
+            - button "Semua (6)" [ref=f1e50] [cursor=pointer]
+            - button "Meeting Room (3)" [ref=f1e51] [cursor=pointer]
+            - button "Classroom (3)" [ref=f1e52] [cursor=pointer]
+          - generic [ref=f1e53]:
+            - generic [ref=f1e54]: Meeting
+            - generic [ref=f1e56]: Training
+            - generic [ref=f1e58]: Di Luar Jam Kerja
+            - generic [ref=f1e60]: "|"
+            - generic [ref=f1e61]: "Jam Kerja: Sen–Jum, 08:00–17:00 WIB"
+        - generic [ref=f1e62]:
+          - generic [ref=f1e63]:
+            - generic [ref=f1e64]:
+              - generic [ref=f1e65]:
+                - generic [ref=f1e66]: A-45
+                - heading "Gedung A-45" [level=3] [ref=f1e67]
+              - generic [ref=f1e68]: 2 Ruangan
+            - generic [ref=f1e69]:
+              - generic [ref=f1e70]:
+                - generic [ref=f1e71]: Lantai 1
+                - generic [ref=f1e75]:
+                  - generic [ref=f1e76]:
+                    - generic [ref=f1e77]:
+                      - generic [ref=f1e78]:
+                        - generic [ref=f1e79]: Lt. 1
+                        - generic [ref=f1e80]: Meeting Room
+                      - generic [ref=f1e81]: Sedang Digunakan
+                    - heading "Meeting Room A-45 (Lt. 1)" [level=4] [ref=f1e83]
+                    - generic "Kapasitas Ideal – Maksimal" [ref=f1e85]: 8–10 org
+                    - generic [ref=f1e88]:
+                      - generic "TV" [ref=f1e89]
+                      - generic "AC" [ref=f1e94]
+                  - generic [ref=f1e98]:
+                    - generic "Tersedia pkl 10:00 (1j 17m lagi)" [ref=f1e99]
+                    - button "+ Pesan" [ref=f1e100] [cursor=pointer]
+              - generic [ref=f1e101]:
+                - generic [ref=f1e102]: Lantai 3
+                - generic [ref=f1e106]:
+                  - generic [ref=f1e107]:
+                    - generic [ref=f1e108]:
+                      - generic [ref=f1e109]:
+                        - generic [ref=f1e110]: Lt. 3
+                        - generic [ref=f1e111]: Classroom
+                      - generic [ref=f1e112]: Akan Datang
+                    - heading "Classroom A-45 (Lt. 3)" [level=4] [ref=f1e114]
+                    - generic "Kapasitas Ideal – Maksimal" [ref=f1e116]: 15–20 org
+                    - generic [ref=f1e119]:
+                      - generic "Projector" [ref=f1e120]
+                      - generic "Mic-Speaker" [ref=f1e125]
+                      - generic "AC" [ref=f1e130]
+                  - generic [ref=f1e134]:
+                    - generic "Terpakai pkl 09:00 (17m lagi)" [ref=f1e135]
+                    - button "+ Pesan" [ref=f1e136] [cursor=pointer]
+          - generic [ref=f1e137]:
+            - generic [ref=f1e138]:
+              - generic [ref=f1e139]:
+                - generic [ref=f1e140]: H-20/21
+                - heading "Gedung H-20 / H-21" [level=3] [ref=f1e141]
+              - generic [ref=f1e142]: 4 Ruangan
+            - generic [ref=f1e143]:
+              - generic [ref=f1e144]:
+                - generic [ref=f1e145]: Lantai 1
+                - generic [ref=f1e149]:
+                  - generic [ref=f1e150]:
+                    - generic [ref=f1e151]:
+                      - generic [ref=f1e152]:
+                        - generic [ref=f1e153]: Lt. 1
+                        - generic [ref=f1e154]: Meeting Room
+                      - generic [ref=f1e155]: Tersedia
+                    - heading "Meeting Room H-20/21 (Lt. 1)" [level=4] [ref=f1e157]
+                    - generic "Kapasitas Ideal – Maksimal" [ref=f1e159]: 7–10 org
+                    - generic [ref=f1e162]:
+                      - generic "TV" [ref=f1e163]
+                      - generic "AC" [ref=f1e168]
+                  - generic [ref=f1e172]:
+                    - generic "Bebas s/d pkl 14:00" [ref=f1e173]
+                    - button "+ Pesan" [ref=f1e174] [cursor=pointer]
+              - generic [ref=f1e175]:
+                - generic [ref=f1e176]: Lantai 2
+                - generic [ref=f1e180]:
+                  - generic [ref=f1e181]:
+                    - generic [ref=f1e182]:
+                      - generic [ref=f1e183]:
+                        - generic [ref=f1e184]: Lt. 2
+                        - generic [ref=f1e185]: Meeting Room
+                      - generic [ref=f1e186]: Tersedia
+                    - heading "Meeting Room H-20/21 (Lt. 2)" [level=4] [ref=f1e188]
+                    - generic "Kapasitas Ideal – Maksimal" [ref=f1e190]: 5–10 org
+                    - generic [ref=f1e193]:
+                      - generic "TV" [ref=f1e194]
+                      - generic "AC" [ref=f1e199]
+                  - generic [ref=f1e203]:
+                    - generic "Bebas s/d pkl 17:30" [ref=f1e204]
+                    - button "+ Pesan" [ref=f1e205] [cursor=pointer]
+              - generic [ref=f1e206]:
+                - generic [ref=f1e207]: Lantai 3
+                - generic [ref=f1e210]:
+                  - generic [ref=f1e211]:
+                    - generic [ref=f1e212]:
+                      - generic [ref=f1e213]:
+                        - generic [ref=f1e214]:
+                          - generic [ref=f1e215]: Lt. 3
+                          - generic [ref=f1e216]: Classroom
+                        - generic [ref=f1e217]: Tersedia
+                      - heading "Classroom H-20/21 A (Lt. 3)" [level=4] [ref=f1e219]
+                      - generic "Kapasitas Ideal – Maksimal" [ref=f1e221]: 15–20 org
+                      - generic [ref=f1e224]:
+                        - generic "Projector" [ref=f1e225]
+                        - generic "Mic-Speaker" [ref=f1e230]
+                        - generic "AC" [ref=f1e235]
+                    - generic [ref=f1e239]:
+                      - generic "Bebas s/d pkl 13:00" [ref=f1e240]
+                      - button "+ Pesan" [ref=f1e241] [cursor=pointer]
+                  - generic [ref=f1e242]:
+                    - generic [ref=f1e243]:
+                      - generic [ref=f1e244]:
+                        - generic [ref=f1e245]:
+                          - generic [ref=f1e246]: Lt. 3
+                          - generic [ref=f1e247]: Classroom
+                        - generic [ref=f1e248]: Tersedia
+                      - heading "Classroom H-20/21 B (Lt. 3)" [level=4] [ref=f1e250]
+                      - generic "Kapasitas Ideal – Maksimal" [ref=f1e252]: 15–20 org
+                      - generic [ref=f1e255]:
+                        - generic "Projector" [ref=f1e256]
+                        - generic "Mic-Speaker" [ref=f1e261]
+                        - generic "AC" [ref=f1e266]
+                    - generic [ref=f1e270]:
+                      - generic "Tersedia sepanjang hari ini" [ref=f1e271]
+                      - button "+ Pesan" [ref=f1e272] [cursor=pointer]
+        - generic [ref=f1e273]:
+          - generic [ref=f1e274]:
+            - generic [ref=f1e275]:
+              - generic [ref=f1e276]:
+                - button "Sebelumnya" [ref=f1e277] [cursor=pointer]
+                - button "Hari Ini" [ref=f1e280] [cursor=pointer]
+                - button "Berikutnya" [ref=f1e281] [cursor=pointer]
+              - textbox [ref=f1e284]: 2026-12-16
+              - generic [ref=f1e285]: Rabu, 16 Des 2026
+            - generic [ref=f1e286]:
+              - generic [ref=f1e287]: Klik slot kosong untuk pesan, klik blok terisi untuk detail/minta slot
+              - generic [ref=f1e288]:
+                - button "Mode Hari" [ref=f1e289] [cursor=pointer]
+                - button "Mode Minggu" [ref=f1e290] [cursor=pointer]
+          - generic [ref=f1e292]:
+            - generic [ref=f1e293]:
+              - generic [ref=f1e294]: Ruangan
+              - generic [ref=f1e295]:
+                - generic [ref=f1e296]: 07:00
+                - generic [ref=f1e297]: 08:00
+                - generic [ref=f1e298]: 09:00
+                - generic [ref=f1e299]: 10:00
+                - generic [ref=f1e300]: 11:00
+                - generic [ref=f1e301]: 12:00
+                - generic [ref=f1e302]: 13:00
+                - generic [ref=f1e303]: 14:00
+                - generic [ref=f1e304]: 15:00
+                - generic [ref=f1e305]: 16:00
+                - generic [ref=f1e306]:
+                  - text: 17:00
+                  - generic [ref=f1e307]: Luar Jam
+                - generic [ref=f1e308]: 18:00
+                - generic [ref=f1e309]: 19:00
+            - generic [ref=f1e310]:
+              - generic [ref=f1e311]:
+                - generic [ref=f1e312]:
+                  - generic [ref=f1e313]:
+                    - generic [ref=f1e314]: A-45
+                    - generic [ref=f1e315]: Lt. 1 • 8–10
+                  - paragraph [ref=f1e316]: Meeting Room A-45 (Lt. 1)
+                - generic [ref=f1e317]:
+                  - generic [ref=f1e318]:
+                    - button "+ Pesan" [ref=f1e319] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e320] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e321] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e322] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e323] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e324] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e325] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e326] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e327] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e328] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e329] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e330] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e331] [cursor=pointer]
+                  - button "Budi Santoso • Marketing Sinkronisasi Kampanye Digital Q4 08:00–10:00" [ref=f1e332] [cursor=pointer]:
+                    - generic [ref=f1e333]: Budi Santoso • Marketing
+                    - generic [ref=f1e335]:
+                      - generic [ref=f1e336]: Sinkronisasi Kampanye Digital Q4
+                      - generic [ref=f1e337]: 08:00–10:00
+              - generic [ref=f1e338]:
+                - generic [ref=f1e339]:
+                  - generic [ref=f1e340]:
+                    - generic [ref=f1e341]: A-45
+                    - generic [ref=f1e342]: Lt. 3 • 15–20
+                  - paragraph [ref=f1e343]: Classroom A-45 (Lt. 3)
+                - generic [ref=f1e344]:
+                  - generic [ref=f1e345]:
+                    - button "+ Pesan" [ref=f1e346] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e347] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e348] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e349] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e350] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e351] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e352] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e353] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e354] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e355] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e356] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e357] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e358] [cursor=pointer]
+                  - button "Siti Rahma • PIC Training Onboarding Karyawan Batch 12 (Multi-hari) 09:00–12:00" [ref=f1e359] [cursor=pointer]:
+                    - generic [ref=f1e360]: Siti Rahma • PIC
+                    - generic [ref=f1e362]:
+                      - generic [ref=f1e363]: Training Onboarding Karyawan Batch 12 (Multi-hari)
+                      - generic [ref=f1e364]: 09:00–12:00
+              - generic [ref=f1e365]:
+                - generic [ref=f1e366]:
+                  - generic [ref=f1e367]:
+                    - generic [ref=f1e368]: H-20/21
+                    - generic [ref=f1e369]: Lt. 1 • 7–10
+                  - paragraph [ref=f1e370]: Meeting Room H-20/21 (Lt. 1)
+                - generic [ref=f1e371]:
+                  - generic [ref=f1e372]:
+                    - button "+ Pesan" [ref=f1e373] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e374] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e375] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e376] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e377] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e378] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e379] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e380] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e381] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e382] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e383] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e384] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e385] [cursor=pointer]
+                  - button "Rina Wijaya • Admin Presentasi Kemitraan Vendor Eksternal 14:00–16:00" [ref=f1e386] [cursor=pointer]:
+                    - generic [ref=f1e387]: Rina Wijaya • Admin
+                    - generic [ref=f1e389]:
+                      - generic [ref=f1e390]: Presentasi Kemitraan Vendor Eksternal
+                      - generic [ref=f1e391]: 14:00–16:00
+              - generic [ref=f1e392]:
+                - generic [ref=f1e393]:
+                  - generic [ref=f1e394]:
+                    - generic [ref=f1e395]: H-20/21
+                    - generic [ref=f1e396]: Lt. 2 • 5–10
+                  - paragraph [ref=f1e397]: Meeting Room H-20/21 (Lt. 2)
+                - generic [ref=f1e398]:
+                  - generic [ref=f1e399]:
+                    - button "+ Pesan" [ref=f1e400] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e401] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e402] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e403] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e404] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e405] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e406] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e407] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e408] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e409] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e410] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e411] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e412] [cursor=pointer]
+                  - button "Dewi Lestari • Finance Luar Jam Audit Internal & Tutup Buku Bulanan 17:30–19:30" [ref=f1e413] [cursor=pointer]:
+                    - generic [ref=f1e414]:
+                      - generic [ref=f1e415]: Dewi Lestari • Finance
+                      - generic "Di Luar Jam Kerja" [ref=f1e416]: Luar Jam
+                    - generic [ref=f1e417]:
+                      - generic [ref=f1e418]: Audit Internal & Tutup Buku Bulanan
+                      - generic [ref=f1e419]: 17:30–19:30
+              - generic [ref=f1e420]:
+                - generic [ref=f1e421]:
+                  - generic [ref=f1e422]:
+                    - generic [ref=f1e423]: H-20/21
+                    - generic [ref=f1e424]: Lt. 3 • 15–20
+                  - paragraph [ref=f1e425]: Classroom H-20/21 A (Lt. 3)
+                - generic [ref=f1e426]:
+                  - generic [ref=f1e427]:
+                    - button "+ Pesan" [ref=f1e428] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e429] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e430] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e431] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e432] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e433] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e434] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e435] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e436] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e437] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e438] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e439] [cursor=pointer]
+                    - button "+ Pesan" [ref=f1e440] [cursor=pointer]
+                  - button "Andi Pratama • Multimedia Workshop Produksi Video & Audio Studio 13:00–16:30" [ref=f1e441] [cursor=pointer]:
+                    - generic [ref=f1e442]: Andi Pratama • Multimedia
+                    - generic [ref=f1e444]:
+                      - generic [ref=f1e445]: Workshop Produksi Video & Audio Studio
+                      - generic [ref=f1e446]: 13:00–16:30
+              - generic [ref=f1e447]:
+                - generic [ref=f1e448]:
+                  - generic [ref=f1e449]:
+                    - generic [ref=f1e450]: H-20/21
+                    - generic [ref=f1e451]: Lt. 3 • 15–20
+                  - paragraph [ref=f1e452]: Classroom H-20/21 B (Lt. 3)
+                - generic [ref=f1e454]:
+                  - button "+ Pesan" [ref=f1e455] [cursor=pointer]
+                  - button "+ Pesan" [ref=f1e456] [cursor=pointer]
+                  - button "+ Pesan" [ref=f1e457] [cursor=pointer]
+                  - button "+ Pesan" [ref=f1e458] [cursor=pointer]
+                  - button "+ Pesan" [ref=f1e459] [cursor=pointer]
+                  - button "+ Pesan" [ref=f1e460] [cursor=pointer]
+                  - button "+ Pesan" [ref=f1e461] [cursor=pointer]
+                  - button "+ Pesan" [ref=f1e462] [cursor=pointer]
+                  - button "+ Pesan" [ref=f1e463] [cursor=pointer]
+                  - button "+ Pesan" [ref=f1e464] [cursor=pointer]
+                  - button "+ Pesan" [ref=f1e465] [cursor=pointer]
+                  - button "+ Pesan" [ref=f1e466] [cursor=pointer]
+                  - button "+ Pesan" [ref=f1e467] [cursor=pointer]
+    - complementary [ref=f1e468]:
+      - generic [ref=f1e469]:
+        - generic [ref=f1e470]:
+          - heading "Log Pesan & Permintaan" [level=3] [ref=f1e471]
+          - paragraph [ref=f1e474]: Semua permintaan slot & jawaban terbaru
+        - button "Tutup Panel" [ref=f1e475] [cursor=pointer]
+      - generic [ref=f1e478]:
+        - button "Terkait Saya" [ref=f1e479] [cursor=pointer]
+        - button "Semua Aktivitas" [ref=f1e480] [cursor=pointer]
+      - generic [ref=f1e481]:
+        - generic [ref=f1e482]:
+          - generic [ref=f1e483]:
+            - generic [ref=f1e484]: Menunggu Jawaban
+            - generic [ref=f1e485]: 16 Des 2026, 08:13
+          - paragraph [ref=f1e486]:
+            - strong [ref=f1e487]: Siti Rahma
+            - text: (PIC) meminta slot milik
+            - strong [ref=f1e488]: Budi Santoso
+            - text: .
+          - generic [ref=f1e489]:
+            - paragraph [ref=f1e490]: Meeting Room A-45 (Lt. 1)
+            - paragraph [ref=f1e491]: 16 Des 2026 • 08:00–10:00 WIB
+        - generic [ref=f1e492]:
+          - generic [ref=f1e493]:
+            - generic [ref=f1e494]: Dipertahankan
+            - generic [ref=f1e495]: 16 Des 2026, 07:13
+          - paragraph [ref=f1e496]:
+            - strong [ref=f1e497]: Dewi Lestari
+            - text: (Finance) meminta slot milik
+            - strong [ref=f1e498]: Andi Pratama
+            - text: .
+          - generic [ref=f1e499]:
+            - paragraph [ref=f1e500]: Classroom H-20/21 A (Lt. 3)
+            - paragraph [ref=f1e501]: 16 Des 2026 • 13:00–16:30 WIB
+  - generic [ref=f1e503]:
+    - generic [ref=f1e504]:
+      - generic [ref=f1e505]: Delta Indonesia Group
+      - heading "Masuk Tanpa Kata Sandi" [level=2] [ref=f1e507]
+      - paragraph [ref=f1e508]:
+        - text: Cukup ketik nama lengkap Anda. Pencocokan nama bersifat
+        - strong [ref=f1e509]: peka huruf besar/kecil
+        - text: "(contoh: \"Budi\" dan \"budi\" dianggap berbeda)."
+    - generic [ref=f1e510]:
+      - generic [ref=f1e511]:
+        - generic [ref=f1e512]: Nama Lengkap *
+        - textbox "Ketik nama Anda, mis. Budi Santoso" [active] [ref=f1e513]
+      - button "Masuk ke Sistem" [ref=f1e514] [cursor=pointer]
+      - generic [ref=f1e515]:
+        - paragraph [ref=f1e516]: "Akses Cepat Akun Demo (untuk uji alur permintaan slot & Admin):"
+        - generic [ref=f1e517]:
+          - button "Rina Wijaya (Admin)" [ref=f1e518] [cursor=pointer]:
+            - generic [ref=f1e519]: Rina Wijaya
+            - generic [ref=f1e520]: (Admin)
+          - button "Budi Santoso (Marketing) Ada permintaan slot baru!" [ref=f1e521] [cursor=pointer]:
+            - generic [ref=f1e522]: Budi Santoso
+            - generic [ref=f1e523]: (Marketing)
+            - generic "Ada permintaan slot baru!" [ref=f1e524]
+          - button "Siti Rahma (PIC)" [ref=f1e525] [cursor=pointer]:
+            - generic [ref=f1e526]: Siti Rahma
+            - generic [ref=f1e527]: (PIC)
+          - button "Andi Pratama (Multimedia)" [ref=f1e528] [cursor=pointer]:
+            - generic [ref=f1e529]: Andi Pratama
+            - generic [ref=f1e530]: (Multimedia)
+          - button "Dewi Lestari (Finance)" [ref=f1e531] [cursor=pointer]:
+            - generic [ref=f1e532]: Dewi Lestari
+            - generic [ref=f1e533]: (Finance)
+          - button "Hendra Gunawan (Management)" [ref=f1e534] [cursor=pointer]:
+            - generic [ref=f1e535]: Hendra Gunawan
+            - generic [ref=f1e536]: (Management)
