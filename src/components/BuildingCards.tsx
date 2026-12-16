@@ -178,7 +178,7 @@ export function BuildingCards({
                                 onClick={() => onQuickBook(room)}
                                 className="text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 shrink-0 ml-2"
                               >
-                                + Pesan
+                                + Book
                               </button>
                             </div>
                           </div>

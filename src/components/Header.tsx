@@ -101,7 +101,7 @@ export function Header({
               className="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-sm transition"
             >
               <Plus className="w-4 h-4" />
-              <span className="hidden sm:inline">Pesan Ruangan</span>
+              <span className="hidden sm:inline">Book Ruangan</span>
             </button>
 
             <button

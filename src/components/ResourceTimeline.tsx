@@ -245,7 +245,7 @@ export function ResourceTimeline({
                           className={`border-r border-slate-100 last:border-r-0 hover:bg-indigo-50/60 transition ${
                             isOutside ? 'outside-hours-bg' : ''
                           }`}
-                          title={`Pesan ${room.name} mulai ${hhmm}`}
+                          title={`Book ${room.name} mulai ${hhmm}`}
                         />
                       );
                     })}
@@ -399,7 +399,7 @@ export function ResourceTimeline({
                   onClick={() => onSelectEmptySlot(room, selectedDate, '09:00')}
                   className="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-semibold"
                 >
-                  + Pesan
+                  + Book
                 </button>
               </div>
 

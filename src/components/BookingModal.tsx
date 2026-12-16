@@ -143,7 +143,7 @@ export function BookingModal({
         <div className="flex items-center justify-between mb-4">
           <div>
             <h2 className="text-base font-bold text-slate-900">
-              {isEditing ? 'Ubah Reservasi' : 'Pesan Ruangan Baru'}
+              {isEditing ? 'Ubah Reservasi' : 'Book Ruangan Baru'}
             </h2>
             <p className="text-xs text-slate-500">
               Pemesan: <strong>{currentUser.name}</strong> ({currentUser.role})

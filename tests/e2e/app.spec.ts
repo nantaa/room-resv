@@ -86,8 +86,8 @@ test('alur lengkap: login tanpa pengguna bawaan, pesan Ruang Rapat BSI, dan liha
   await expect(page.getByText('Ruang Rapat Aquarium').first()).toBeVisible();
   await expect(page.getByText('Ruang Rapat LSP/HIPKI').first()).toBeVisible();
 
-  // Pesan ruangan
-  await page.getByRole('button', { name: /pesan ruangan/i }).click();
+  // Book ruangan
+  await page.getByRole('button', { name: /book ruangan/i }).click();
   await page.getByPlaceholder(/contoh: rapat evaluasi/i).fill('Rapat Kickoff BSI');
   await page.getByRole('button', { name: /konfirmasi reservasi/i }).click();
 
